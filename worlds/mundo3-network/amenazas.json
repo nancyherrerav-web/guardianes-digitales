@@ -1,0 +1,84 @@
+{
+  "presupuesto": 8,
+  "defensas": [
+    {
+      "id": "bloqueo-usb",
+      "nombre": "Bloquear USB desconocidos",
+      "icono": "plug",
+      "costo": 4
+    },
+    {
+      "id": "antivirus",
+      "nombre": "Antivirus actualizado",
+      "icono": "shield",
+      "costo": 3
+    },
+    {
+      "id": "filtro-correo",
+      "nombre": "Filtro de correo y adjuntos",
+      "icono": "mail",
+      "costo": 4
+    },
+    {
+      "id": "capacitacion",
+      "nombre": "Enseñar a no abrir adjuntos raros",
+      "icono": "graduation-cap",
+      "costo": 3
+    },
+    {
+      "id": "copia",
+      "nombre": "Copia de seguridad desconectada",
+      "icono": "hard-drive",
+      "costo": 4
+    },
+    {
+      "id": "firewall",
+      "nombre": "Firewall",
+      "icono": "brick-wall",
+      "costo": 4
+    },
+    {
+      "id": "clave-wifi",
+      "nombre": "Clave en la WiFi",
+      "icono": "lock",
+      "costo": 2
+    },
+    {
+      "id": "actualizaciones",
+      "nombre": "Actualizaciones al día",
+      "icono": "refresh-cw",
+      "costo": 3
+    }
+  ],
+  "oleadas": [
+    {
+      "id": "o1",
+      "amenaza": "USB infectado",
+      "descripcion": "Un empleado encuentra un USB en el piso y lo conecta a la PC de la caja.",
+      "frenadaPor": [
+        "bloqueo-usb",
+        "antivirus"
+      ],
+      "explicacion": "El USB entra por el equipo, no por la red. Lo frena bloquear USB desconocidos o un antivirus que lo revise. El firewall vigila la red, pero aquí no ayuda."
+    },
+    {
+      "id": "o2",
+      "amenaza": "Correo con adjunto",
+      "descripcion": "Llega un correo «Factura urgente» de alguien desconocido, con un archivo adjunto.",
+      "frenadaPor": [
+        "filtro-correo",
+        "capacitacion"
+      ],
+      "explicacion": "Un filtro detiene adjuntos peligrosos y un equipo que sabe desconfiar no los abre. Una clave en la WiFi no frena un correo."
+    },
+    {
+      "id": "o3",
+      "amenaza": "Ransomware",
+      "descripcion": "Un virus cifra los pedidos y exige dinero para devolverlos.",
+      "frenadaPor": [
+        "copia"
+      ],
+      "explicacion": "Si el virus ya cifró los datos, lo que salva es tener una copia desconectada para restaurar. El antivirus no siempre detecta un ransomware nuevo."
+    }
+  ]
+}

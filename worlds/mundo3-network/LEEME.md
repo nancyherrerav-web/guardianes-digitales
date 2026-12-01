@@ -1,26 +1,25 @@
-# Network Defense (mundo 3)
+# Mundo 3: Network Defense
 
-**Equipo:** Personas 6 y 7 (líder del mundo 3: Persona 6)
-**Rama:** `mundo3-network`  ·  **Carpeta:** `worlds/mundo3-network/`
+## Descripción breve
+Minijuego educativo de ciberseguridad para **Guardianes Digitales**. El jugador defiende la red de «Pizzería Nexo» en **5 minutos (300 segundos)**: 2 misiones (3 retos cada una, sorteados de un banco de 6) y un desafío final.
 
-## Qué hay ya en esta carpeta
-- `index.js`: ejemplo **funcional** del contrato. Ya suma puntos de verdad en el simulador.
-- `retos.json`: 2 retos de ejemplo reales y el resto marcados `[EJEMPLO – reemplazar]`.
-- `estilo.css`: tus estilos (clases con prefijo `.m3-`).
-- `test.html`: abre este archivo con **Live Server** para probar el mundo.
+## Archivos incluidos
+- `index.js`: módulo principal (`iniciar` y `detener`) con las dos misiones y el desafío final.
+- `retos.json`: 12 retos (6 por misión). Tipos: `ubicar` (misión 1), `parche`, `elegir` y `ordenar` (misión 2).
+- `amenazas.json`: presupuesto, defensas con costo y las 3 oleadas del desafío final.
+- `diagrama.svg`: mapa de la red de la pizzería (zonas Z1 a Z6).
+- `mundo3.css`: estilos con prefijo `.m3-`.
+- `test.html`: página de prueba conectada a `dev/mock-core.js`.
 
-## Qué falta (marca lo que vayas terminando)
-- [ ] 12 retos en `retos.json` (6 por misión), todos con pista y explicación
-- [ ] Misión 1 con su pantalla propia (ver Ficha 3 de la guía)
-- [ ] Misión 2 con su pantalla propia
-- [ ] Desafío final real (hoy es un marcador de posición)
-- [ ] `detener()` probado (dejar que se acabe el tiempo)
-- [ ] Probado: partida perfecta, con errores y pistas, y sin tiempo
-- [ ] Una partida normal dura entre 4 y 5 minutos
-- [ ] Prueba cruzada con otro equipo
+## Cómo está armado
+- **Misión 1 (Mapa de la red):** 3 retos de 6. Se elige una defensa y se toca la zona del mapa. Es correcto solo si lo colocado coincide con la solución.
+- **Misión 2 (Parches y copias):** 1 reto de cada grupo (parches, copias 3-2-1, recuperación de ransomware), sorteado entre 2 variantes.
+- **Desafío final (Ola de ataques):** 3 oleadas con presupuesto de 8 puntos por oleada.
+
+## Cómo probarlo
+1. Abrir la carpeta del proyecto (`guardianes-digitales`) en **Visual Studio Code**.
+2. Clic derecho sobre `worlds/mundo3-network/test.html` y elegir **Open with Live Server**.
+3. Verificar la partida perfecta (1 650 pts), una con errores y pistas, y una dejando acabar el tiempo.
 
 ## Condición para superar el desafío final
-(Escríbela aquí en una frase cuando la definan. Ejemplo: «máximo 1 error».)
-
-## Notas del equipo
-(Decisiones, dudas, cosas que el Integrador debe saber.)
+> **Ola de ataques:** se supera si el jugador resiste al menos **2 de las 3 oleadas** (USB infectado, correo con adjunto y ransomware). Antes de cada oleada reparte un presupuesto de **8 puntos** entre defensas con costo (2 a 4 puntos cada una), sin poder comprarlas todas. Una oleada se resiste si **al menos una** de las defensas elegidas la frena según `amenazas.json`.
