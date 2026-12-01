@@ -1,0 +1,405 @@
+{
+  "maxErroresPermitidos": 1,
+  "segundosPorMensaje": 15,
+  "guiones": [
+    {
+      "id": "g1",
+      "titulo": "El falso director",
+      "tituloDerrota": "El falso director te engañó",
+      "contactoNombre": "Dr. Roberto Vargas",
+      "contactoSubtitulo": "Dirección del Colegio · Chat simulado",
+      "mensajes": [
+        {
+          "incoming": [
+            "Hola, soy el Dr. Roberto Vargas, director del colegio. Estoy en una reunión urgente con tu mamá y perdí su número. Pásamelo por aquí, rápido, porfa.",
+            "Buenas, habla el Dr. Roberto Vargas, director. Estoy con tu mamá en una reunión y se me perdió su contacto. ¿Me das su número ahora?"
+          ],
+          "señal": "Urgencia + autoridad: pide datos sensibles creando prisa y usando el cargo.",
+          "correctas": [
+            {
+              "texto": "Disculpe, director, prefiero que lo pida por la secretaría del colegio. ¿Puedo confirmar por allá?",
+              "fb": "Bien. Verificaste por el canal oficial antes de entregar datos personales. Esa es la jugada segura."
+            },
+            {
+              "texto": "Director, prefiero que llame a la secretaría para pedir ese dato. Yo no lo entrego por chat.",
+              "fb": "Bien. Pediste el dato por el canal oficial en vez de entregarlo tú. Un director real lo entiende."
+            }
+          ],
+          "incorrectas": [
+            {
+              "texto": "Claro, es 555-12-34-56. Suerte con la reunión.",
+              "fb": "Le diste el número de tu mamá a un desconocido. Un director real no pediría datos familiares por un chat desconocido."
+            },
+            {
+              "texto": "¿De qué colegio dijo que era? Antes le paso el dato.",
+              "fb": "Aunque preguntaste, igual terminaste entregando información. La pregunta no evita la trampa: lo correcto es canal oficial."
+            },
+            {
+              "texto": "No tengo su número, pero le doy el de mi papá.",
+              "fb": "Cambiaste de número, pero igual entregaste datos familiares a alguien que no pudiste verificar."
+            }
+          ]
+        },
+        {
+          "incoming": [
+            "Necesito que entres YA a este enlace para actualizar tus datos del colegio, vence hoy: bit.ly/colegio-update-2026",
+            "Tu matrícula está por vencer. Entra ya a este enlace y confirma tus datos hoy: tinyurl.com/matricula-ya"
+          ],
+          "señal": "Enlace sospechoso + urgencia: bit.ly oculta el destino real y 'vence hoy' fuerza el clic.",
+          "correctas": [
+            {
+              "texto": "No reconozco ese enlace. ¿Puede mandármelo por la página oficial del colegio?",
+              "fb": "Perfecto. Desconfiaste del enlace acortado y pediste el canal oficial. Los enlaces sospechosos no se abren."
+            },
+            {
+              "texto": "Los avisos de matrícula llegan por el aula virtual, no por enlaces cortos. Lo consulto en secretaría.",
+              "fb": "Perfecto. Los avisos reales llegan por canales oficiales, y un enlace acortado es una señal de alerta."
+            }
+          ],
+          "incorrectas": [
+            {
+              "texto": "Ok, lo abro enseguida.",
+              "fb": "Abriste un enlace acortado (bit.ly) sin saber a dónde lleva. Es la puerta de entrada favorita del phishing."
+            },
+            {
+              "texto": "Espere un momento, voy a preguntar a mis papás y le aviso.",
+              "fb": "Consultar a un adulto está bien, pero igual abriste la puerta a un enlace peligroso. Lo seguro es no abrirlo."
+            },
+            {
+              "texto": "Entro, pero no pongo mi contraseña.",
+              "fb": "Solo abrir un enlace desconocido ya es un riesgo: el sitio puede pedirte datos o instalar algo. Lo seguro es no abrirlo."
+            }
+          ]
+        },
+        {
+          "incoming": [
+            "El sistema del colegio se cayó. Tu profesor me pidió tu usuario y contraseña para recuperarlo. Pásamelos por aquí, es urgente.",
+            "Hubo un error en las notas y necesito entrar a tu cuenta para corregirlo. Mándame tu usuario y clave ahora."
+          ],
+          "señal": "Solicitud de credenciales: ningún colegio, banco o empresa legítima pide tu contraseña.",
+          "correctas": [
+            {
+              "texto": "El colegio nunca pide contraseñas por chat. Lo confirmo mañana en secretaría con mi profesor.",
+              "fb": "Excelente. Las contraseñas no se comparten con nadie, por ningún motivo. Verificar en persona fue la decisión correcta."
+            },
+            {
+              "texto": "Las notas las corrigen los profesores en el sistema, no con mi clave. Lo hablo en secretaría.",
+              "fb": "Excelente. Nadie necesita tu clave para corregir notas: eso se hace con sus propios accesos."
+            }
+          ],
+          "incorrectas": [
+            {
+              "texto": "Mi usuario es alumno2026 y mi clave es: ********",
+              "fb": "Le diste tu contraseña a un desconocido. Nadie legítimo —ni el director, ni el profesor— la pide jamás por chat."
+            },
+            {
+              "texto": "Le paso solo el usuario, la contraseña no.",
+              "fb": "Cediste parcialmente. Aunque no diste la clave, el usuario ya es información útil para un atacante. La regla es: nada por chat."
+            },
+            {
+              "texto": "Le doy una clave temporal que luego cambio.",
+              "fb": "Dar una clave, aunque sea temporal, es entregar la llave. Y pueden probarla en tus otras cuentas."
+            }
+          ]
+        },
+        {
+          "incoming": [
+            "Mira, si no me das el acceso ahora mismo, te suspendo mañana. Es por tu bien y el del colegio. Confía en mí.",
+            "Última oportunidad: o me das el acceso hoy o llamo a tus padres para decirles que no colaboraste. Confía en mí."
+          ],
+          "señal": "Amenaza + soborno: la presión emocional ('te suspendo') es la herramienta clásica del ingeniero social.",
+          "correctas": [
+            {
+              "texto": "Un director real no amenaza por chat. Voy a hablar con mis padres y la secretaría mañana.",
+              "fb": "Brillante. Detectaste la amenaza como señal de suplantación. La autoridad real no extorsiona; verifica por canal oficial."
+            },
+            {
+              "texto": "Que llamen a mis padres: yo mismo les cuento lo que pasó. No doy accesos por chat.",
+              "fb": "Muy bien. Contarles tú primero le quita fuerza a la amenaza: el estafador ya no tiene con qué presionarte."
+            }
+          ],
+          "incorrectas": [
+            {
+              "texto": "Bueno, está bien, le paso todo lo que pide.",
+              "fb": "Cediste ante la amenaza. Esa es la jugada del estafador: presión + consecuencia. La presión es la señal roja más clara."
+            },
+            {
+              "texto": "Haga lo que quiera, no le doy nada y lo bloqueo.",
+              "fb": "Bloquear está bien, pero sin avisar a un adulto quedas sin apoyo. Lo seguro es verificar + avisar a casa y al colegio."
+            },
+            {
+              "texto": "Por favor no llame a mis padres, le doy lo que pida.",
+              "fb": "El miedo a que avisen a tus padres es justo lo que usan para controlarte. Avisar tú a un adulto es la salida."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "titulo": "El falso subdirector",
+      "tituloDerrota": "El falso subdirector te engañó",
+      "contactoNombre": "Lic. Julio Arce",
+      "contactoSubtitulo": "Subdirección de Disciplina · Chat simulado",
+      "mensajes": [
+        {
+          "incoming": [
+            "Hola, soy el subdirector Julio Arce. Hubo un reclamo contra ti y necesito que me confirmes tu nombre completo, tu grado y tu DNI para registrarlo hoy.",
+            "Buenas tardes, habla el subdirector Arce. Tienes un reclamo pendiente y debo registrarlo ahora: dime tu nombre completo, tu grado y tu número de DNI."
+          ],
+          "señal": "Autoridad + urgencia: pide datos personales (DNI) por chat para un trámite que nunca se hace así.",
+          "correctas": [
+            {
+              "texto": "Prefiero que me cite por la secretaría y voy con mi apoderado. ¿Puedo confirmarlo allá?",
+              "fb": "Bien. Pediste un trámite formal por el canal oficial y con un adulto, en vez de entregar tus datos por chat."
+            },
+            {
+              "texto": "Si es un reclamo formal, que me llamen mis padres desde el número del colegio.",
+              "fb": "Excelente. Un reclamo real se comunica a tu familia por canales oficiales, no pidiéndote el DNI por chat."
+            }
+          ],
+          "incorrectas": [
+            {
+              "texto": "Claro, soy Sofía Rojas, de 4to B, y mi DNI es 7•••••••.",
+              "fb": "Entregaste tu DNI a alguien que no pudiste verificar. Con ese dato pueden hacerse pasar por ti en otros trámites."
+            },
+            {
+              "texto": "¿Qué reclamo? Dígame primero qué pasó y luego le doy mis datos.",
+              "fb": "Preguntar no te protege si luego entregas los datos. Lo correcto es pedir que el trámite sea por la secretaría."
+            },
+            {
+              "texto": "Solo le doy mi nombre y mi grado; el DNI no.",
+              "fb": "Cediste parcialmente. Con tu nombre y tu grado ya pueden armar un engaño más creíble contra ti."
+            }
+          ]
+        },
+        {
+          "incoming": [
+            "Para cerrar el caso, entra a esta página y sube una foto de tu DNI: colegio-reclamos.example/subir. Tienes 30 minutos.",
+            "Sube hoy una foto de tu DNI aquí para cerrar el reclamo: reclamos-colegio.example/documentos. Se cierra en 30 minutos."
+          ],
+          "señal": "Enlace externo + pedido de documento + plazo corto: un colegio real no recibe tu DNI por un sitio desconocido.",
+          "correctas": [
+            {
+              "texto": "No subo documentos a enlaces que llegan por chat. Lo hago en secretaría con mis padres.",
+              "fb": "Bien. Los documentos se entregan en persona o en la plataforma oficial, nunca por un enlace que llega por chat."
+            },
+            {
+              "texto": "Ese dominio no es el del colegio. Pregunto en secretaría antes de abrir nada.",
+              "fb": "Perfecto. Revisaste el dominio y decidiste verificar antes de abrir el enlace."
+            }
+          ],
+          "incorrectas": [
+            {
+              "texto": "Listo, ya entré y subí la foto.",
+              "fb": "Subiste una foto de tu DNI a un sitio desconocido. Ahora pueden usarla para hacerse pasar por ti."
+            },
+            {
+              "texto": "Se la mando por aquí mejor, así es más rápido.",
+              "fb": "Cambiar de canal no lo vuelve seguro: le entregaste igual tu documento a un desconocido."
+            },
+            {
+              "texto": "Abro el enlace pero no subo nada, solo miro.",
+              "fb": "Solo abrirlo ya es un riesgo: el sitio puede pedirte datos o instalar algo. Lo seguro es no abrirlo."
+            }
+          ]
+        },
+        {
+          "incoming": [
+            "Tu apoderado ya fue informado. Solo falta que me envíes el código de 6 dígitos que te llegará por SMS para validar tu identidad.",
+            "Ya avisé a tus padres. Para terminar, léeme el código de 6 dígitos que te acaba de llegar por SMS: es para validar que eres tú."
+          ],
+          "señal": "Pide el código de verificación: ese código es la llave de tu cuenta y nunca se comparte.",
+          "correctas": [
+            {
+              "texto": "Ese código es personal y no se comparte con nadie. Lo hablaré con mis padres y con la secretaría.",
+              "fb": "Excelente. El código de verificación no se da ni a una autoridad: quien lo tiene, entra a tu cuenta."
+            },
+            {
+              "texto": "Ningún colegio pide el código del SMS. No se lo doy y aviso a mis padres.",
+              "fb": "Muy bien. Reconociste que ese código es exclusivo tuyo y avisaste a un adulto."
+            }
+          ],
+          "incorrectas": [
+            {
+              "texto": "Ya me llegó, es 482913.",
+              "fb": "Entregaste el código de verificación: con eso pueden entrar a tu cuenta aunque no tengan tu contraseña."
+            },
+            {
+              "texto": "No me llegó nada todavía, ¿lo espero?",
+              "fb": "Seguir la conversación sin cuestionar le da tiempo al engaño. Lo correcto es negarte a dar ese código."
+            },
+            {
+              "texto": "Se lo paso, pero solo los tres primeros números.",
+              "fb": "Un código a medias sigue siendo un dato útil para un atacante. La regla es: nada del código, ni una parte."
+            }
+          ]
+        },
+        {
+          "incoming": [
+            "Si no cooperas, el caso pasa a la UGEL y puede costarte la matrícula. Esta conversación es confidencial: no se la cuentes a nadie.",
+            "Si no colaboras hoy, tu matrícula corre peligro. Y recuerda: esto es confidencial, no lo comentes con tus padres ni con nadie."
+          ],
+          "señal": "Amenaza + pedido de secreto: quien te pide ocultar algo a tus padres busca aislarte.",
+          "correctas": [
+            {
+              "texto": "Un subdirector real no me pide guardar secreto. Se lo contaré a mis padres y a la secretaría.",
+              "fb": "Brillante. Pedir secreto es una señal roja: las autoridades reales no te piden ocultar nada a tu familia."
+            },
+            {
+              "texto": "No voy a guardar secretos con alguien que no puedo verificar. Aviso a un adulto.",
+              "fb": "Muy bien. Verificar y avisar a un adulto de confianza es la salida segura."
+            }
+          ],
+          "incorrectas": [
+            {
+              "texto": "Entiendo, no le diré nada a nadie.",
+              "fb": "Aceptaste el secreto. Es justo lo que busca el estafador: que nadie pueda ayudarte."
+            },
+            {
+              "texto": "Ok, pero dígame qué debo hacer para que no me quiten la matrícula.",
+              "fb": "Seguiste el juego bajo amenaza. Lo correcto es no negociar con él y avisar a un adulto."
+            },
+            {
+              "texto": "Lo bloqueo y listo; tampoco le digo a nadie.",
+              "fb": "Bloquear está bien, pero sin avisar a un adulto te quedas sin apoyo. Lo seguro es bloquear y contarlo en casa y en el colegio."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "titulo": "La falsa directora",
+      "tituloDerrota": "La falsa directora te engañó",
+      "contactoNombre": "Dra. Elena Paredes",
+      "contactoSubtitulo": "Dirección Académica · Chat simulado",
+      "mensajes": [
+        {
+          "incoming": [
+            "Hola, soy la directora Elena Paredes. Felicitaciones: fuiste preseleccionado para la beca de excelencia. Necesito el número de tarjeta de tus padres para el depósito.",
+            "Buenas, habla la directora Paredes. Quedaste preseleccionado para una beca. Para depositarla, envíame el número de la tarjeta de tus padres."
+          ],
+          "señal": "Premio inesperado + datos bancarios: una beca real no se deposita pidiendo la tarjeta por chat.",
+          "correctas": [
+            {
+              "texto": "Gracias, directora, pero las becas se tramitan en secretaría. Mis padres irán a consultar.",
+              "fb": "Bien. Las becas se gestionan en la institución, con tus padres, no por chat."
+            },
+            {
+              "texto": "No doy datos de tarjetas por chat. Prefiero confirmarlo en el colegio.",
+              "fb": "Excelente. Los datos bancarios no se entregan por chat, y menos a quien no puedes verificar."
+            }
+          ],
+          "incorrectas": [
+            {
+              "texto": "Claro, la tarjeta de mi papá termina en 4417 y vence 08/29.",
+              "fb": "Entregaste datos bancarios de tu familia. Con eso pueden hacer compras y cobros a su nombre."
+            },
+            {
+              "texto": "¡Qué emoción! ¿Le mando una foto de la tarjeta?",
+              "fb": "La emoción por un premio es justo lo que usan para que bajes la guardia. Una foto de la tarjeta es aún más peligrosa."
+            },
+            {
+              "texto": "Primero dígame cuánto es la beca y luego le doy el número.",
+              "fb": "Negociar no te protege: igual terminarías entregando la tarjeta. Lo correcto es confirmar en secretaría."
+            }
+          ]
+        },
+        {
+          "incoming": [
+            "Para reservar tu cupo, tus padres deben yapear S/ 50 de «gastos administrativos» a este número: 9•• ••• •••. Solo hoy.",
+            "Tu cupo se reserva con un pago de S/ 50 por Yapi a este número: 9•• ••• •••. Es solo por hoy."
+          ],
+          "señal": "Pago adelantado + urgencia: las becas reales no cobran por adelantado.",
+          "correctas": [
+            {
+              "texto": "Las becas reales no cobran por adelantado. Hablaré con mis padres y lo consultamos en el colegio.",
+              "fb": "Bien. Pedir un pago para entregar un beneficio es una señal clara de estafa."
+            },
+            {
+              "texto": "Un pago para una beca es señal de estafa. No pagaremos nada por chat.",
+              "fb": "Excelente. Reconociste el cobro adelantado, la trampa clásica."
+            }
+          ],
+          "incorrectas": [
+            {
+              "texto": "Se lo digo a mis papás para que paguen ya.",
+              "fb": "Avisaste a tus padres, pero sin dudar del pedido: terminarían pagando una estafa. Primero hay que verificar."
+            },
+            {
+              "texto": "Yo tengo S/ 50 guardados, se los yapeo yo.",
+              "fb": "Pagaste tú mismo a un desconocido. Ese dinero casi nunca se recupera."
+            },
+            {
+              "texto": "Pago la mitad hoy y la otra mitad mañana.",
+              "fb": "Pagar en partes sigue siendo pagarle a un estafador, y luego pedirán más."
+            }
+          ]
+        },
+        {
+          "incoming": [
+            "No hables con nadie de la beca hasta que se oficialice, o la perderás. Mándame una captura del Yapi apenas pagues.",
+            "Importante: no comentes esto con tus compañeros ni con tus profesores. Y envíame la captura del pago apenas lo hagas."
+          ],
+          "señal": "Secreto + captura de pago: te aísla para que nadie pueda advertirte y asegura el cobro.",
+          "correctas": [
+            {
+              "texto": "Contarle a mis padres no me hace perder nada. Si me piden secreto, desconfío.",
+              "fb": "Bien. Quien te pide ocultar algo a tu familia o a tus docentes busca que nadie te ayude."
+            },
+            {
+              "texto": "No voy a pagar ni a ocultarlo. Lo comentaré con un docente de confianza.",
+              "fb": "Excelente. Avisar a un adulto de confianza rompe el aislamiento que busca el estafador."
+            }
+          ],
+          "incorrectas": [
+            {
+              "texto": "Ok, no digo nada y le mando la captura.",
+              "fb": "Aceptaste el secreto y confirmaste el pago: el estafador cumplió su objetivo."
+            },
+            {
+              "texto": "Le aviso solo a mi mejor amigo; él no dirá nada.",
+              "fb": "Contarlo a un amigo no alcanza: necesitas a un adulto que pueda verificar y detener esto."
+            },
+            {
+              "texto": "Le mando la captura apenas mis padres paguen.",
+              "fb": "Seguiste el plan del estafador. Lo correcto es detenerse antes de pagar y verificar."
+            }
+          ]
+        },
+        {
+          "incoming": [
+            "Tu cupo se libera en 10 minutos y pasa al siguiente alumno. ¿Pagas o lo pierdes? Decide ahora.",
+            "Quedan 10 minutos: si no pagas, el cupo pasa a otro estudiante. Tienes que decidir ya."
+          ],
+          "señal": "Cuenta regresiva: la presión del tiempo es la herramienta clásica para que no verifiques.",
+          "correctas": [
+            {
+              "texto": "Prefiero perder un cupo dudoso que pagar a ciegas. Verifico en secretaría con mis padres.",
+              "fb": "Brillante. Preferiste perder una oferta dudosa antes que arriesgarte a una estafa."
+            },
+            {
+              "texto": "No decido bajo presión. Lo veré en el colegio y avisaré a mi familia.",
+              "fb": "Muy bien. Frenar la prisa y verificar con un adulto es justo lo correcto."
+            }
+          ],
+          "incorrectas": [
+            {
+              "texto": "Está bien, pago ahora para no perderlo.",
+              "fb": "Cediste ante la cuenta regresiva. La prisa es la señal roja más clara."
+            },
+            {
+              "texto": "Dame 5 minutos más y pago.",
+              "fb": "Pedir más tiempo para pagar sigue el juego del estafador. Lo correcto es no pagar y verificar."
+            },
+            {
+              "texto": "Entonces mejor dejo la beca, pero no le cuento a nadie.",
+              "fb": "No pagar estuvo bien, pero ocultarlo te deja sin ayuda. Cuéntalo en casa y en el colegio."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
