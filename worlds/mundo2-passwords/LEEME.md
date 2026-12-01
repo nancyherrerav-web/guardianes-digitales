@@ -1,26 +1,34 @@
-# Fortaleza de las Contraseñas (mundo 2)
+# Mundo 2 - Fortaleza de las Contraseñas
 
-**Equipo:** Personas 4 y 5 (líder: Persona 4)
-**Rama:** `mundo2-passwords`  ·  **Carpeta:** `worlds/mundo2-passwords/`
+Equipo: Luis y Sebastian. Rama `mundo2-passwords`, carpeta `worlds/mundo2-passwords/`.
 
-## Qué hay ya en esta carpeta
-- `index.js`: ejemplo **funcional** del contrato. Ya suma puntos de verdad en el simulador.
-- `retos.json`: 2 retos de ejemplo reales y el resto marcados `[EJEMPLO – reemplazar]`.
-- `estilo.css`: tus estilos (clases con prefijo `.m2-`).
-- `test.html`: abre este archivo con **Live Server** para probar el mundo.
+## De que trata
 
-## Qué falta (marca lo que vayas terminando)
-- [ ] 12 retos en `retos.json` (6 por misión), todos con pista y explicación
-- [ ] Misión 1 con su pantalla propia (ver Ficha 2 de la guía)
-- [ ] Misión 2 con su pantalla propia
-- [ ] Desafío final real (hoy es un marcador de posición)
-- [ ] `detener()` probado (dejar que se acabe el tiempo)
-- [ ] Probado: partida perfecta, con errores y pistas, y sin tiempo
-- [ ] Una partida normal dura entre 4 y 5 minutos
-- [ ] Prueba cruzada con otro equipo
+- **Mision 1, Rompe la debil:** salen 3 retos (de 6). En cada uno hay 4 contraseñas y hay que marcar las
+  debiles y decir por que (comun, corta, datos personales o patron). Solo cuenta como bien si marcas
+  justo las debiles y con un motivo que sirva.
+- **Mision 2, Forja y protege:** un reto donde creas contraseñas para el correo y el banco de un personaje
+  (la barra de fortaleza va cambiando mientras escribes) y dos preguntas de doble factor.
+- **Desafio final, El asedio.**
 
-## Condición para superar el desafío final
-(Escríbela aquí en una frase cuando la definan. Ejemplo: «máximo 1 error».)
+## Condicion para superar el desafio final
 
-## Notas del equipo
-(Decisiones, dudas, cosas que el Integrador debe saber.)
+Hay 4 cuentas del colegio y un atacante que ataca 4 veces (a los 12, 24, 36 y 48 segundos), siempre a la
+cuenta mas debil que no tenga doble factor. El jugador tiene 7 puntos para reforzar contraseñas (2 pts),
+activar doble factor (3 pts) o bloquear el siguiente ataque (1 pt).
+
+**Se supera si cae 1 cuenta o ninguna.** Dura como maximo 60 s, pero termina 3 s despues del ultimo
+ataque porque ya no pasa nada mas. Para ganar hay que proteger primero el correo y las notas (mas detalle
+en `GUION-ASEDIO.md`).
+
+## Como probarlo
+
+Abrir `test.html` con Live Server. Si todo sale perfecto son 1650 puntos.
+
+## Estado
+
+- [x] retos.json con 12 retos, 6 por mision, todos con pista y explicacion
+- [x] Probado perfecto (1650), con errores y pistas, y dejando que se acabe el tiempo
+- [x] Sin errores en la consola
+- [ ] Tiempo de una partida normal: ___
+- [ ] Prueba cruzada, % de aciertos: ___
