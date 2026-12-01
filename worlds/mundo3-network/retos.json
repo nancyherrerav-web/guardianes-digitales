@@ -1,90 +1,326 @@
 {
-  "mundo": 3,
-  "retos": [
+ "mundo": 3,
+ "retos": [
+  {
+   "id": "m3-r01",
+   "mision": 1,
+   "tipo": "ubicar",
+   "enunciado": "Los clientes usan la misma red que la caja de la pizzería. ¿Qué defensa pones y dónde?",
+   "zonas": [
+    "Z1",
+    "Z2",
+    "Z3"
+   ],
+   "defensas": [
+    "firewall",
+    "antivirus",
+    "copia",
+    "clave-defecto"
+   ],
+   "solucion": {
+    "Z2": "firewall"
+   },
+   "pista": "Piensa en separar a los clientes de la caja.",
+   "explicacion": "Un firewall entre la WiFi de clientes y la red de empleados limita el daño si un cliente tiene un equipo infectado."
+  },
+  {
+   "id": "m3-r02",
+   "mision": 1,
+   "tipo": "ubicar",
+   "enunciado": "Quieres vigilar lo que entra desde Internet a la pizzería. ¿Qué defensa y dónde?",
+   "zonas": [
+    "Z1",
+    "Z3",
+    "Z4"
+   ],
+   "defensas": [
+    "firewall",
+    "antivirus",
+    "copia",
+    "actualizaciones"
+   ],
+   "solucion": {
+    "Z1": "firewall"
+   },
+   "pista": "Es la puerta de entrada de toda la red.",
+   "explicacion": "El firewall en la entrada filtra el tráfico de Internet antes de que llegue a los equipos."
+  },
+  {
+   "id": "m3-r03",
+   "mision": 1,
+   "tipo": "ubicar",
+   "enunciado": "El router sigue con la clave de fábrica: «admin». ¿Qué haces y dónde?",
+   "zonas": [
+    "Z3",
+    "Z4",
+    "Z5"
+   ],
+   "defensas": [
+    "clave-defecto",
+    "antivirus",
+    "copia",
+    "firewall"
+   ],
+   "solucion": {
+    "Z5": "clave-defecto"
+   },
+   "pista": "Cualquiera que conozca el modelo sabe esa clave.",
+   "explicacion": "Las claves por defecto son públicas. Cambiarla en el router evita que un extraño lo controle."
+  },
+  {
+   "id": "m3-r04",
+   "mision": 1,
+   "tipo": "ubicar",
+   "enunciado": "Un virus podría cifrar los pedidos y los equipos de cocina. Protege los dos lugares.",
+   "zonas": [
+    "Z3",
+    "Z4",
+    "Z5"
+   ],
+   "defensas": [
+    "antivirus",
+    "copia",
+    "clave-defecto",
+    "firewall"
+   ],
+   "solucion": {
+    "Z3": "copia",
+    "Z4": "antivirus"
+   },
+   "pista": "Una defensa detecta el virus; la otra te salva si ya cifró los datos.",
+   "explicacion": "El antivirus detecta amenazas en los equipos y la copia en el servidor permite recuperar los pedidos."
+  },
+  {
+   "id": "m3-r05",
+   "mision": 1,
+   "tipo": "ubicar",
+   "enunciado": "La WiFi de clientes no tiene contraseña. Protégela y cuida la entrada a la red.",
+   "zonas": [
+    "Z1",
+    "Z4",
+    "Z6"
+   ],
+   "defensas": [
+    "firewall",
+    "clave-wifi",
+    "antivirus",
+    "actualizaciones"
+   ],
+   "solucion": {
+    "Z6": "clave-wifi",
+    "Z1": "firewall"
+   },
+   "pista": "Una defensa va en la WiFi y otra en la puerta a Internet.",
+   "explicacion": "Una WiFi abierta deja entrar a cualquiera. La clave la protege y el firewall filtra lo que viene de afuera."
+  },
+  {
+   "id": "m3-r06",
+   "mision": 1,
+   "tipo": "ubicar",
+   "enunciado": "Reto difícil: entran clientes, hay un servidor de pedidos y las PCs están sin protección. Completa los 3 lugares.",
+   "zonas": [
+    "Z2",
+    "Z4",
+    "Z6"
+   ],
+   "defensas": [
+    "firewall",
+    "antivirus",
+    "clave-wifi",
+    "copia",
+    "clave-defecto"
+   ],
+   "solucion": {
+    "Z2": "firewall",
+    "Z4": "antivirus",
+    "Z6": "clave-wifi"
+   },
+   "pista": "Separa, protege los equipos y cierra la WiFi.",
+   "explicacion": "Se combinan tres capas: separar redes, proteger los equipos y asegurar la WiFi de clientes. La copia sirve, pero no resuelve nada de esto."
+  },
+  {
+   "id": "m3-r07",
+   "mision": 2,
+   "tipo": "parche",
+   "enunciado": "Hay 3 dispositivos con fallas en la pizzería. Ordénalos por urgencia y arregla el más urgente.",
+   "dispositivos": [
     {
-      "id": "m3-r01",
-      "mision": 1,
-      "tipo": "opcion",
-      "enunciado": "Los visitantes usan la misma red que el laboratorio de computación. ¿Qué defensa pones y dónde?",
-      "opciones": [
-        "Firewall entre la WiFi de invitados y la red del laboratorio",
-        "Firewall detrás del servidor",
-        "Antivirus en el router",
-        "Más contraseñas en el servidor"
-      ],
-      "respuestaCorrecta": "Firewall entre la WiFi de invitados y la red del laboratorio",
-      "pista": "Piensa en separar a los visitantes de los equipos del colegio.",
-      "explicacion": "Separar las redes limita el daño si un invitado tiene un equipo infectado."
+     "id": "router",
+     "nombre": "Router",
+     "texto": "Sigue con la clave de fábrica «admin» y está conectado a Internet."
     },
     {
-      "id": "m3-r02",
-      "mision": 1,
-      "tipo": "opcion",
-      "enunciado": "[EJEMPLO – reemplazar] Pregunta 2 de la misión 1.",
-      "opciones": [
-        "Opción A",
-        "Opción B",
-        "Opción C"
-      ],
-      "respuestaCorrecta": "Opción A",
-      "pista": "[Escribe aquí la pista]",
-      "explicacion": "[Escribe aquí por qué es correcta y qué aprende el escolar]"
+     "id": "pc",
+     "nombre": "PC de la caja",
+     "texto": "Lleva 6 meses sin instalar actualizaciones."
     },
     {
-      "id": "m3-r03",
-      "mision": 1,
-      "tipo": "opcion",
-      "enunciado": "[EJEMPLO – reemplazar] Pregunta 3 de la misión 1.",
-      "opciones": [
-        "Opción A",
-        "Opción B",
-        "Opción C"
-      ],
-      "respuestaCorrecta": "Opción A",
-      "pista": "[Escribe aquí la pista]",
-      "explicacion": "[Escribe aquí por qué es correcta y qué aprende el escolar]"
-    },
-    {
-      "id": "m3-r04",
-      "mision": 2,
-      "tipo": "opcion",
-      "enunciado": "El router del colegio sigue con la clave de fábrica «admin». ¿Qué haces primero?",
-      "opciones": [
-        "Cambiar la clave de administrador por una larga y única",
-        "Reiniciar el router",
-        "Ocultar el router detrás de un mueble"
-      ],
-      "respuestaCorrecta": "Cambiar la clave de administrador por una larga y única",
-      "pista": "Reiniciar no cambia quién conoce la clave.",
-      "explicacion": "Las claves de fábrica son públicas. Reiniciar o esconder el router no las cambia."
-    },
-    {
-      "id": "m3-r05",
-      "mision": 2,
-      "tipo": "opcion",
-      "enunciado": "[EJEMPLO – reemplazar] Pregunta 2 de la misión 2.",
-      "opciones": [
-        "Opción A",
-        "Opción B",
-        "Opción C"
-      ],
-      "respuestaCorrecta": "Opción A",
-      "pista": "[Escribe aquí la pista]",
-      "explicacion": "[Escribe aquí por qué es correcta y qué aprende el escolar]"
-    },
-    {
-      "id": "m3-r06",
-      "mision": 2,
-      "tipo": "opcion",
-      "enunciado": "[EJEMPLO – reemplazar] Pregunta 3 de la misión 2.",
-      "opciones": [
-        "Opción A",
-        "Opción B",
-        "Opción C"
-      ],
-      "respuestaCorrecta": "Opción A",
-      "pista": "[Escribe aquí la pista]",
-      "explicacion": "[Escribe aquí por qué es correcta y qué aprende el escolar]"
+     "id": "impresora",
+     "nombre": "Impresora",
+     "texto": "A veces se reinicia sola, pero imprime bien."
     }
-  ]
+   ],
+   "ordenCorrecto": [
+    "router",
+    "pc",
+    "impresora"
+   ],
+   "accion": {
+    "pregunta": "¿Qué haces con el dispositivo más urgente?",
+    "opciones": [
+     "Cambiar la clave por una larga y única",
+     "Reiniciar el router",
+     "Esconder el router detrás de un mueble",
+     "Apagar el router por la noche"
+    ],
+    "correcta": "Cambiar la clave por una larga y única"
+   },
+   "pista": "¿Qué falla puede aprovechar un extraño desde afuera ahora mismo?",
+   "explicacion": "La clave de fábrica es pública y el router da la cara a Internet. Reiniciar o esconder no arregla nada. Después se actualiza la PC."
+  },
+  {
+   "id": "m3-r08",
+   "mision": 2,
+   "tipo": "parche",
+   "enunciado": "Otros 3 dispositivos con fallas. Ordénalos por urgencia y arregla el más urgente.",
+   "dispositivos": [
+    {
+     "id": "servidor",
+     "nombre": "Servidor de pedidos",
+     "texto": "Tiene pendiente una actualización de seguridad crítica."
+    },
+    {
+     "id": "pc",
+     "nombre": "PC de la caja",
+     "texto": "Su antivirus venció hace un mes."
+    },
+    {
+     "id": "tablet",
+     "nombre": "Tablet de cocina",
+     "texto": "Tiene el fondo de pantalla desordenado."
+    }
+   ],
+   "ordenCorrecto": [
+    "servidor",
+    "pc",
+    "tablet"
+   ],
+   "accion": {
+    "pregunta": "¿Qué haces con el servidor?",
+    "opciones": [
+     "Instalar la actualización de seguridad",
+     "Reiniciarlo y dejar la actualización pendiente",
+     "Desactivar el firewall para que vaya más rápido",
+     "Esperar a que falle antes de actuar"
+    ],
+    "correcta": "Instalar la actualización de seguridad"
+   },
+   "pista": "Una falla conocida ya tiene arreglo publicado: ¿cómo se aplica?",
+   "explicacion": "Las fallas conocidas se corrigen con la actualización. Reiniciar sin instalarla no cierra el hueco. Luego sigue el antivirus de la PC; el fondo de pantalla no es un riesgo."
+  },
+  {
+   "id": "m3-r09",
+   "mision": 2,
+   "tipo": "elegir",
+   "enunciado": "Quieres proteger los pedidos del ransomware. ¿Qué plan sigue la regla 3-2-1?",
+   "opciones": [
+    "3 copias, en 2 tipos de medio distintos, 1 guardada fuera del local",
+    "3 copias en el mismo disco duro del servidor",
+    "1 copia en el escritorio de la PC de la caja",
+    "2 copias en USB siempre conectados al servidor"
+   ],
+   "respuestaCorrecta": "3 copias, en 2 tipos de medio distintos, 1 guardada fuera del local",
+   "pista": "3 copias, 2 medios, 1 lejos: ¿qué opción cumple los tres números?",
+   "explicacion": "3-2-1 es 3 copias, en 2 medios distintos y 1 fuera del local. Si todo está en el mismo lugar o conectado, el ransomware o un incendio se lo lleva todo."
+  },
+  {
+   "id": "m3-r10",
+   "mision": 2,
+   "tipo": "elegir",
+   "enunciado": "El dueño dice: «Tengo la copia en un disco externo siempre enchufado a la PC». ¿Cuál es el problema?",
+   "opciones": [
+    "Si hay ransomware, el disco conectado también se cifra",
+    "Ninguno: si siempre está conectado, siempre está protegido",
+    "El disco externo es demasiado pequeño",
+    "El disco debería tener otro nombre"
+   ],
+   "respuestaCorrecta": "Si hay ransomware, el disco conectado también se cifra",
+   "pista": "¿Qué le pasa a todo lo que está conectado a un equipo infectado?",
+   "explicacion": "El ransomware cifra también los discos conectados. Una copia debe quedar desconectada o fuera de la red."
+  },
+  {
+   "id": "m3-r11",
+   "mision": 2,
+   "tipo": "ordenar",
+   "enunciado": "Un ransomware cifró la PC de la caja y pide dinero. Ordena la respuesta.",
+   "pasos": [
+    {
+     "id": "p1",
+     "texto": "Desconectar la PC de la red"
+    },
+    {
+     "id": "p2",
+     "texto": "Avisar al dueño o a un docente"
+    },
+    {
+     "id": "p3",
+     "texto": "No pagar el rescate"
+    },
+    {
+     "id": "p4",
+     "texto": "Restaurar los datos desde la copia limpia"
+    },
+    {
+     "id": "p5",
+     "texto": "Cambiar las claves"
+    }
+   ],
+   "ordenCorrecto": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "pista": "Primero frena que se propague; luego pide ayuda.",
+   "explicacion": "Primero se aísla el equipo para que no contagie. Luego se avisa, no se paga, se restaura desde una copia limpia y se cambian las claves."
+  },
+  {
+   "id": "m3-r12",
+   "mision": 2,
+   "tipo": "ordenar",
+   "enunciado": "El ransomware llegó al servidor de pedidos. Ordena los pasos.",
+   "pasos": [
+    {
+     "id": "p1",
+     "texto": "Aislar el servidor de la red"
+    },
+    {
+     "id": "p2",
+     "texto": "Avisar y anotar qué pasó"
+    },
+    {
+     "id": "p3",
+     "texto": "Revisar que la copia esté limpia"
+    },
+    {
+     "id": "p4",
+     "texto": "Restaurar los pedidos desde la copia"
+    },
+    {
+     "id": "p5",
+     "texto": "Cambiar claves y actualizar antes de reconectar"
+    }
+   ],
+   "ordenCorrecto": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "pista": "No restaures con una copia dudosa ni sobre un equipo todavía contagiado.",
+   "explicacion": "Se aísla, se avisa, se comprueba que la copia esté limpia y recién ahí se restaura. Antes de reconectar se cierran las fallas y se cambian las claves."
+  }
+ ]
 }
