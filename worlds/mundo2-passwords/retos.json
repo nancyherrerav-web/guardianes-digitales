@@ -1,90 +1,187 @@
 {
   "mundo": 2,
+  "motivos": {
+    "comun": "Es común",
+    "corta": "Es corta",
+    "datos": "Tiene datos personales",
+    "patron": "Sigue un patrón"
+  },
   "retos": [
     {
       "id": "m2-r01",
       "mision": 1,
-      "tipo": "opcion",
-      "enunciado": "Luis nació en 2009 y es hincha de «Alianza». ¿Cuál es la contraseña MÁS fuerte para él?",
-      "opciones": [
-        "Alianza2009!",
-        "mnbvcxz",
-        "bosque-lámpara-río-nube",
-        "Luis_2009"
-      ],
-      "respuestaCorrecta": "bosque-lámpara-río-nube",
-      "pista": "¿Aparece algún dato de Luis? ¿Qué tan larga es?",
-      "explicacion": "El largo y la imprevisibilidad pesan más que los símbolos. «Alianza2009!» parece fuerte, pero un atacante prueba primero nombres y años."
+      "tipo": "marcar",
+      "enunciado": "Camila nació en 2011, vive en Villa Nexo y su gata se llama «Michi». Marca las contraseñas débiles y elige el motivo.",
+      "opciones": ["Michi2011#", "123456789", "nube-taladro-limón-faro", "Camila.Villa"],
+      "respuestaCorrecta": ["Michi2011#", "123456789", "Camila.Villa"],
+      "motivosValidos": {
+        "Michi2011#": ["datos"],
+        "123456789": ["comun", "patron"],
+        "Camila.Villa": ["datos"]
+      },
+      "pista": "¿Ves el nombre de su mascota o el año en que nació?",
+      "explicacion": "«Michi2011#» tiene símbolo y mayúscula, pero un atacante prueba primero mascotas y años. La frase de 4 palabras al azar es larga y no se adivina con datos de Camila."
     },
     {
       "id": "m2-r02",
       "mision": 1,
-      "tipo": "opcion",
-      "enunciado": "[EJEMPLO – reemplazar] Pregunta 2 de la misión 1.",
-      "opciones": [
-        "Opción A",
-        "Opción B",
-        "Opción C"
-      ],
-      "respuestaCorrecta": "Opción A",
-      "pista": "[Escribe aquí la pista]",
-      "explicacion": "[Escribe aquí por qué es correcta y qué aprende el escolar]"
+      "tipo": "marcar",
+      "enunciado": "Mateo tiene 13 años, juega fútbol y usa la camiseta 10. Marca las contraseñas débiles y elige el motivo.",
+      "opciones": ["qwerty2024", "Gt8#vLq2!zR9wK", "Futbol10", "P4$$w0rd!"],
+      "respuestaCorrecta": ["qwerty2024", "Futbol10", "P4$$w0rd!"],
+      "motivosValidos": {
+        "qwerty2024": ["patron", "comun"],
+        "Futbol10": ["datos", "corta"],
+        "P4$$w0rd!": ["comun", "corta"]
+      },
+      "pista": "Mira el teclado: ¿alguna sigue una fila? ¿Alguna es una palabra famosa disfrazada?",
+      "explicacion": "Cambiar letras por símbolos (a→4, s→$) no engaña a nadie: «P4$$w0rd!» está en todas las listas de contraseñas filtradas. «qwerty» es una fila del teclado."
     },
     {
       "id": "m2-r03",
       "mision": 1,
-      "tipo": "opcion",
-      "enunciado": "[EJEMPLO – reemplazar] Pregunta 3 de la misión 1.",
-      "opciones": [
-        "Opción A",
-        "Opción B",
-        "Opción C"
-      ],
-      "respuestaCorrecta": "Opción A",
-      "pista": "[Escribe aquí la pista]",
-      "explicacion": "[Escribe aquí por qué es correcta y qué aprende el escolar]"
+      "tipo": "marcar",
+      "enunciado": "Valeria nació el 14/03/2010 y su perro se llama «Rocky». Marca las contraseñas débiles y elige el motivo.",
+      "opciones": ["V@l3r1a!2010", "x7#Qm2", "rocky-rocky-rocky", "cactus-guitarra-pingüino-lluvia"],
+      "respuestaCorrecta": ["V@l3r1a!2010", "x7#Qm2", "rocky-rocky-rocky"],
+      "motivosValidos": {
+        "V@l3r1a!2010": ["datos"],
+        "x7#Qm2": ["corta"],
+        "rocky-rocky-rocky": ["datos", "patron"]
+      },
+      "pista": "Que tenga símbolos no basta: ¿cuántos caracteres tiene cada una?",
+      "explicacion": "«x7#Qm2» parece aleatoria, pero con 6 caracteres una computadora la prueba en segundos. «V@l3r1a!2010» es su nombre y su año con disfraz."
     },
     {
       "id": "m2-r04",
-      "mision": 2,
-      "tipo": "opcion",
-      "enunciado": "Te llega un código de verificación que no pediste. ¿Qué significa y qué haces?",
-      "opciones": [
-        "Alguien intenta entrar a mi cuenta: no comparto el código y cambio mi contraseña",
-        "Es un premio: lo comparto para reclamarlo",
-        "Es un error del sistema: lo ignoro sin hacer nada"
-      ],
-      "respuestaCorrecta": "Alguien intenta entrar a mi cuenta: no comparto el código y cambio mi contraseña",
-      "pista": "El código solo llega cuando alguien intenta entrar con tu contraseña.",
-      "explicacion": "Si llega un código que no pediste, alguien ya conoce tu contraseña. Hay que cambiarla y no compartir el código."
+      "mision": 1,
+      "tipo": "marcar",
+      "enunciado": "Andrés estudia en el colegio «San Nexo» y su hermana se llama Lucía. Marca las contraseñas débiles y elige el motivo.",
+      "opciones": ["abcdefghijk12345", "LaSopaFríaBrillaDeNoche", "Lucia2012", "9#tR!kWq2@mZ7p"],
+      "respuestaCorrecta": ["abcdefghijk12345", "Lucia2012"],
+      "motivosValidos": {
+        "abcdefghijk12345": ["patron"],
+        "Lucia2012": ["datos", "corta"]
+      },
+      "pista": "Una contraseña larga también puede ser débil si sigue un orden. ¿Cuál lo hace?",
+      "explicacion": "«abcdefghijk12345» tiene 16 caracteres, pero es el abecedario y los números en orden: se adivina al instante. Una frase rara sin datos y una clave aleatoria de 14 caracteres sí son fuertes."
     },
     {
       "id": "m2-r05",
-      "mision": 2,
-      "tipo": "opcion",
-      "enunciado": "[EJEMPLO – reemplazar] Pregunta 2 de la misión 2.",
-      "opciones": [
-        "Opción A",
-        "Opción B",
-        "Opción C"
-      ],
-      "respuestaCorrecta": "Opción A",
-      "pista": "[Escribe aquí la pista]",
-      "explicacion": "[Escribe aquí por qué es correcta y qué aprende el escolar]"
+      "mision": 1,
+      "tipo": "marcar",
+      "enunciado": "A Sofía le encanta el K-pop y cumple años el 22 de julio. Marca las contraseñas débiles y elige el motivo.",
+      "opciones": ["iloveyou", "Sofia2207", "ventana-mango-tren-silencio", "1q2w3e4r"],
+      "respuestaCorrecta": ["iloveyou", "Sofia2207", "1q2w3e4r"],
+      "motivosValidos": {
+        "iloveyou": ["comun"],
+        "Sofia2207": ["datos"],
+        "1q2w3e4r": ["patron", "corta"]
+      },
+      "pista": "¿Alguna es una frase que usa medio mundo? ¿Alguna esconde su cumpleaños?",
+      "explicacion": "«iloveyou» es de las más usadas del mundo. «1q2w3e4r» parece mezclada, pero es un zigzag en el teclado. La fuerza viene del largo y de no ser predecible."
     },
     {
       "id": "m2-r06",
+      "mision": 1,
+      "tipo": "marcar",
+      "enunciado": "Joaquín nació en 2009 y vive en Ciudad Nexo. Marca las contraseñas débiles y elige el motivo. Ojo: puede que ninguna sea fuerte.",
+      "opciones": ["Contraseña123", "Joaquin2009Nexo!!", "Ab1!", "zxcvbnm,./"],
+      "respuestaCorrecta": ["Contraseña123", "Joaquin2009Nexo!!", "Ab1!", "zxcvbnm,./"],
+      "motivosValidos": {
+        "Contraseña123": ["comun"],
+        "Joaquin2009Nexo!!": ["datos"],
+        "Ab1!": ["corta"],
+        "zxcvbnm,./": ["patron"]
+      },
+      "pista": "Revisa una por una: largo, datos de Joaquín, palabras comunes y filas del teclado.",
+      "explicacion": "Todas fallan en algo. «Joaquin2009Nexo!!» es larga y tiene símbolos, pero está hecha con su nombre, año y ciudad: lo primero que prueba un atacante que lo conoce."
+    },
+    {
+      "id": "m2-r07",
       "mision": 2,
-      "tipo": "opcion",
-      "enunciado": "[EJEMPLO – reemplazar] Pregunta 3 de la misión 2.",
-      "opciones": [
-        "Opción A",
-        "Opción B",
-        "Opción C"
+      "tipo": "crear",
+      "enunciado": "Nadia nació en 2011, su perro se llama «Toby» y estudia en el colegio «Nexo Andino». Crea su contraseña para el correo (cuenta maestra) y otra para «Banco Andino Demo».",
+      "perfil": ["Nadia", "2011", "Toby", "Nexo", "Andino"],
+      "cuentas": [
+        { "id": "correo", "nombre": "Correo (cuenta maestra)", "nivelMinimo": 4 },
+        { "id": "banco", "nombre": "Banco Andino Demo", "nivelMinimo": 3 }
       ],
-      "respuestaCorrecta": "Opción A",
-      "pista": "[Escribe aquí la pista]",
-      "explicacion": "[Escribe aquí por qué es correcta y qué aprende el escolar]"
+      "opciones": [],
+      "respuestaCorrecta": "evaluador",
+      "pista": "Une 4 palabras al azar que no tengan nada que ver con Nadia y usa una frase distinta para cada cuenta.",
+      "explicacion": "El correo es la cuenta maestra: con él se recuperan todas las demás, por eso exige el nivel más alto. Repetir la contraseña hace que, si cae una cuenta, caigan todas."
+    },
+    {
+      "id": "m2-r08",
+      "mision": 2,
+      "tipo": "crear",
+      "enunciado": "Bruno nació en 2010, es hincha de «Sporting Nexo» y su hermano se llama Leo. Crea su contraseña para el correo (cuenta maestra) y otra para «Banco Andino Demo».",
+      "perfil": ["Bruno", "2010", "Sporting", "Nexo", "Leo"],
+      "cuentas": [
+        { "id": "correo", "nombre": "Correo (cuenta maestra)", "nivelMinimo": 4 },
+        { "id": "banco", "nombre": "Banco Andino Demo", "nivelMinimo": 3 }
+      ],
+      "opciones": [],
+      "respuestaCorrecta": "evaluador",
+      "pista": "Nada de equipos, nombres ni años de Bruno. Piensa en una frase absurda que puedas recordar.",
+      "explicacion": "Una frase de paso larga es fácil de recordar y difícil de adivinar. Cambiar solo un número entre cuentas (frase1, frase2) cuenta como repetir."
+    },
+    {
+      "id": "m2-r09",
+      "mision": 2,
+      "tipo": "doblefactor",
+      "enunciado": "Estás en clase y te llega un SMS con un código de verificación de tu correo. Tú no intentaste entrar. ¿Qué haces?",
+      "opciones": [
+        "No comparto el código y cambio la contraseña del correo",
+        "Lo ignoro: seguro fue un error del sistema",
+        "Respondo el SMS para avisar que no fui yo"
+      ],
+      "respuestaCorrecta": "No comparto el código y cambio la contraseña del correo",
+      "pista": "El código solo se envía cuando alguien ya escribió tu contraseña.",
+      "explicacion": "Si llega un código que no pediste, alguien conoce tu contraseña y el doble factor lo frenó. Hay que cambiarla ya; ignorarlo le da otra oportunidad al atacante."
+    },
+    {
+      "id": "m2-r10",
+      "mision": 2,
+      "tipo": "doblefactor",
+      "enunciado": "Te llama alguien de «soporte de Banco Andino Demo». Sabe tu nombre y dice que para cancelar una compra rara debes dictarle el código que te acaba de llegar.",
+      "opciones": [
+        "Le dicto el código: sabe mi nombre y quiere ayudarme",
+        "Cuelgo y llamo yo al número oficial del banco",
+        "Le doy solo los 3 primeros números para comprobar"
+      ],
+      "respuestaCorrecta": "Cuelgo y llamo yo al número oficial del banco",
+      "pista": "¿Un banco de verdad necesita que le dictes un código que te envió él mismo?",
+      "explicacion": "Ningún banco pide el código por teléfono. Saber tu nombre no prueba nada. Cuelga y verifica por otro canal oficial, nunca el que te da quien llama."
+    },
+    {
+      "id": "m2-r11",
+      "mision": 2,
+      "tipo": "doblefactor",
+      "enunciado": "A medianoche tu celular muestra 10 notificaciones seguidas: «¿Eres tú quien intenta iniciar sesión? Aprobar / Rechazar». No estás usando tu cuenta.",
+      "opciones": [
+        "Apruebo una para que dejen de llegar",
+        "Rechazo todas y cambio mi contraseña",
+        "Apago el celular y lo reviso mañana"
+      ],
+      "respuestaCorrecta": "Rechazo todas y cambio mi contraseña",
+      "pista": "¿Quién tiene tu contraseña si el sistema te pide aprobar un inicio que no hiciste?",
+      "explicacion": "Es un ataque de «cansancio»: el atacante insiste hasta que apruebes por fastidio. Una sola aprobación le abre la cuenta. Rechaza y cambia la contraseña."
+    },
+    {
+      "id": "m2-r12",
+      "mision": 2,
+      "tipo": "doblefactor",
+      "enunciado": "Vas a activar el doble factor en tu correo. ¿Qué método es el más seguro de los tres?",
+      "opciones": [
+        "App autenticadora en mi celular",
+        "Código por SMS",
+        "Pregunta secreta: el nombre de mi mascota"
+      ],
+      "respuestaCorrecta": "App autenticadora en mi celular",
+      "pista": "¿Cuál de las tres no puede adivinarla alguien que te conoce ni robarla quien copie tu número?",
+      "explicacion": "La app genera códigos en tu propio celular. El SMS es mejor que nada, pero el número se puede robar. La pregunta secreta se adivina mirando tus redes."
     }
   ]
 }

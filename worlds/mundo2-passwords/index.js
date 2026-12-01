@@ -1,128 +1,57 @@
-// ============================================================================
-// Mundo 2: Fortaleza de las Contraseñas
-//
-// Este archivo ya FUNCIONA: es un ejemplo mínimo que muestra cómo se usa el contrato.
-// Reemplázalo poco a poco por tu mundo. Lo que NO debes cambiar:
-//   - `export default { id, numero, nombre, tiempoLimite, insignia, iniciar, detener }`
-//   - Usar SOLO la `api` para avisar puntos (no sumes puntos por tu cuenta).
-//   - No dibujes reloj ni puntaje: lo hace el núcleo.
-//   - Todas tus clases CSS empiezan con `.m2-` y van en `estilo.css`.
-// ============================================================================
-import { cargarRetos, elegir, barajar, crearEl, cargarEstilo } from "../../core/utils.js";
+// Mundo 2 - Fortaleza de las Contraseñas
+// Aqui solo se arma el orden del mundo, cada mision esta en su archivo:
+// mision1.js (Luis), mision2.js (Sebastian y Luis), asedio.js (Luis)
+// Ojo: los puntos van solo por la api y el reloj lo pone el nucleo.
 
-const PFX = "m2";
-let detenido = false;     // true cuando el núcleo llama a detener()
-let raiz = null;          // contenedor donde se dibuja el mundo
+import { cargarRetos, cargarEstilo } from "../../core/utils.js";
+import { crearContexto } from "./ui.js";
+import { jugarMision1 } from "./mision1.js";
+import { jugarMision2 } from "./mision2.js";
+import { jugarAsedio } from "./asedio.js";
+
+let ctx = null;
 
 export default {
   id: "passwords",
   numero: 2,
   nombre: "Fortaleza de las Contraseñas",
-  tiempoLimite: 300,      // 5 minutos (no cambiar sin avisar al Integrador)
+  tiempoLimite: 300, // 5 min, no cambiar sin avisar a Alexandra
   insignia: "Llave Maestra",
 
-  // El núcleo llama a iniciar() cuando el jugador entra al mundo.
   async iniciar(contenedor, api) {
-    raiz = contenedor;
-    detenido = false;
+    ctx = crearContexto(contenedor, api);
+    const mio = ctx; // por si reinician el mundo a mitad de partida
     cargarEstilo(new URL("./estilo.css", import.meta.url));
     const datos = await cargarRetos(new URL("./retos.json", import.meta.url));
+    if (mio.detenido) return;
+    const banco = (n) => datos.retos.filter((r) => r.mision === n);
 
-    // 2 misiones de 3 retos. Se sortean 3 retos de los 6 del banco de cada misión.
-    for (const mision of [1, 2]) {
-      const retos = elegir(datos.retos.filter((r) => r.mision === mision), 3);
-      let errores = 0;
-      let pistas = 0;
-      for (const reto of retos) {
-        const resultado = await mostrarReto(reto, api);
-        if (detenido) return;
-        if (!resultado.acierto) errores++;
-        pistas += resultado.pistas;
-      }
-      // sinErrores = true solo si no hubo errores NI pistas en la misión
-      api.completarMision(mision, errores === 0 && pistas === 0);
-    }
+    // mision 1
+    const m1 = await jugarMision1(mio, banco(1), datos.motivos);
+    if (mio.detenido) return;
+    api.completarMision(1, m1.errores === 0 && m1.pistas === 0); // con pista ya no cuenta como perfecta
 
-    // TODO (tu equipo): construir el desafío final real.
-    const superado = await desafioFinalProvisional();
-    if (detenido) return;
+    // mision 2
+    const m2 = await jugarMision2(mio, banco(2));
+    if (mio.detenido) return;
+    api.completarMision(2, m2.errores === 0 && m2.pistas === 0);
+
+    // desafio final
+    const superado = await jugarAsedio(mio);
+    if (mio.detenido) return;
     api.completarDesafioFinal(superado);
 
+    mio.terminado = true;
     api.terminarMundo();
   },
 
-  // El núcleo llama a detener() si se acaba el tiempo o se recarga la página.
+  // lo llama el nucleo cuando se acaba el tiempo
   detener() {
-    detenido = true;
-    if (raiz) raiz.querySelectorAll("button").forEach((b) => { b.disabled = true; });
+    // si ya terminamos no tocamos nada, la pantalla ya es del nucleo
+    if (!ctx || ctx.detenido || ctx.terminado) return;
+    ctx.detenido = true;
+    ctx.limpiezas.forEach((frenar) => frenar()); // para el reloj del asedio
+    ctx.limpiezas = [];
+    ctx.raiz.querySelectorAll("button, input, select").forEach((el) => { el.disabled = true; });
   },
 };
-
-// Ejemplo de reto de tipo "opcion". Devuelve una promesa que se resuelve al pulsar "Continuar".
-function mostrarReto(reto, api) {
-  return new Promise((resolve) => {
-    let pistas = 0;
-    let respondido = false;
-
-    const caja = crearEl("section", { class: "gd-card " + PFX + "-reto" });
-    const lista = crearEl("div", { class: PFX + "-opciones" });
-    const mensaje = crearEl("div", { class: "gd-explicacion", "aria-live": "polite" });
-
-    const botonPista = crearEl("button", { class: "gd-btn gd-btn--sec", texto: "Pedir pista (−25)" });
-    botonPista.addEventListener("click", () => {
-      if (respondido || pistas > 0 || detenido) return;
-      pistas++;
-      api.usarPista(reto.id);                       // −25
-      mensaje.textContent = "Pista: " + reto.pista;
-      botonPista.disabled = true;
-    });
-
-    for (const opcion of barajar(reto.opciones)) {  // se baraja el orden de las opciones
-      const boton = crearEl("button", { class: "gd-btn", texto: opcion });
-      boton.addEventListener("click", () => {
-        if (respondido || detenido) return;
-        respondido = true;
-        const acierto = opcion === reto.respuestaCorrecta;
-        if (acierto) api.registrarAcierto(reto.id); // +100
-        else api.registrarError(reto.id);           // −50
-
-        lista.querySelectorAll("button").forEach((b) => {
-          b.disabled = true;
-          if (b.textContent === reto.respuestaCorrecta) b.classList.add("gd-ok");
-        });
-        if (!acierto) boton.classList.add("gd-error");
-        botonPista.disabled = true;
-
-        // Siempre se muestra la explicación (aquí está lo que el escolar aprende)
-        mensaje.replaceChildren(
-          crearEl("strong", { texto: acierto ? "✔ Correcto. " : "✖ Incorrecto. " }),
-          reto.explicacion,
-        );
-        caja.append(crearEl("button", {
-          class: "gd-btn gd-btn--sec", texto: "Continuar",
-          onclick: () => resolve({ acierto, pistas }),
-        }));
-      });
-      lista.append(boton);
-    }
-
-    caja.append(
-      crearEl("p", { class: "gd-etiqueta", texto: "Misión " + reto.mision }),
-      crearEl("h2", { texto: reto.enunciado }),
-      lista, botonPista, mensaje,
-    );
-    raiz.replaceChildren(caja);
-  });
-}
-
-// Marcador de posición: reemplázalo por el desafío final de tu mundo.
-function desafioFinalProvisional() {
-  return new Promise((resolve) => {
-    raiz.replaceChildren(crearEl("section", { class: "gd-card" }, [
-      crearEl("h2", { texto: "Desafío final (pendiente de construir)" }),
-      crearEl("p", { texto: "Aquí va el desafío final de tu mundo. Mientras tanto, estos botones simulan el resultado." }),
-      crearEl("button", { class: "gd-btn gd-btn--sec", texto: "Simular: superado", onclick: () => resolve(true) }),
-      crearEl("button", { class: "gd-btn gd-btn--sec", texto: "Simular: no superado", onclick: () => resolve(false) }),
-    ]));
-  });
-}
