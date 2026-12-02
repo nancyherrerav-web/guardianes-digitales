@@ -193,6 +193,7 @@ function resultadoMundo(app, p, i, r) {
 
 /* ---------- resultado final ---------- */
 export async function pantallaFinal(app, id) {
+  await Promise.race([Almacen.sincronizar(), new Promise((r) => setTimeout(r, 4000))]);   // sube mi resultado y baja el de los demás
   const p = Almacen.obtener(id);
   const total = Almacen.puntajeTotal(p), rango = rangoDe(total);
   const lista = Almacen.ranking(), puesto = lista.findIndex((x) => x.id === id) + 1;
