@@ -46,3 +46,6 @@ export const RANGOS = [
 
 // Insignia por mundo superado (si el mundo no declara una, se usa esta)
 export const INSIGNIAS_DEFECTO = { 1: "Cazador de Anzuelos", 2: "Llave Maestra", 3: "Escudo de Red", 4: "Ojo Crítico" };
+
+
+export const URL_FIREBASE = "https://console.firebase.google.com/project/guardianes-digitales-da72c/database/guardianes-digitales-da72c-default-rtdb/data/~2F";

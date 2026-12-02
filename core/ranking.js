@@ -21,7 +21,8 @@ const ptsMundo = (p, n) => (p.mundos[n] ? p.mundos[n].puntos : "—");
 function pintar() {
   const lista = Almacen.ranking(), jugando = Almacen.enCurso(), yo = miId();
   $("resumen").textContent = lista.length + " " + (lista.length === 1 ? "guardián completó" : "guardianes completaron") +
-    " los 4 mundos · " + jugando.length + " jugando ahora";
+    " los 4 mundos · " + jugando.length + " jugando ahora" +
+    (!Almacen.enLinea ? " · 💾 solo este equipo" : Almacen.ultimaSincOk === false ? " · ⚠ sin conexión (datos de este equipo)" : " · ☁ tabla compartida en línea");
 
   // Podio (top 3)
   const orden = [1, 0, 2];   // plata, oro, bronce (disposición clásica)
@@ -58,10 +59,12 @@ function pintar() {
     return crearEl("li", {}, [crearEl("strong", { texto: nombreCompleto(p) }), crearEl("span", { texto: "Mundos terminados: " + hechos + " de 4 · " + Almacen.puntajeTotal(p) + " pts" })]);
   }));
 }
+const refrescar = () => Almacen.sincronizar().then(pintar);
 pintar();
-setInterval(pintar, 5000);
+refrescar();
+setInterval(refrescar, 5000);
 addEventListener("storage", pintar);
-$("actualizar").addEventListener("click", () => { pintar(); sonar("click"); });
+$("actualizar").addEventListener("click", () => { refrescar(); sonar("click"); });
 
 // CSV
 $("csv").addEventListener("click", () => {
@@ -83,9 +86,10 @@ $("borrar").addEventListener("click", () => {
   $("pin").focus();
 });
 $("cancelar").addEventListener("click", () => modal.close());
-$("form-borrar").addEventListener("submit", (e) => {
+$("form-borrar").addEventListener("submit", async (e) => {
   e.preventDefault();
-  if ($("pin").value !== PIN_ORGANIZADOR) { $("pin-error").hidden = false; sonar("error"); $("pin").select(); return; }
-  Almacen.borrarTodo();
+  if ($("pin").value !== PIN_ORGANIZADOR) { $("pin-error").textContent = "Clave incorrecta. Inténtalo de nuevo."; $("pin-error").hidden = false; sonar("error"); $("pin").select(); return; }
+  try { await Almacen.borrarTodo(); }
+  catch (err) { $("pin-error").textContent = "No se pudo borrar: no hay conexión con la tabla en línea. Revisa tu internet e inténtalo otra vez."; $("pin-error").hidden = false; sonar("error"); return; }
   modal.close(); pintar(); sonar("fin");
 });

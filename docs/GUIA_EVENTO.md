@@ -1,14 +1,18 @@
 # Guía del organizador (día del evento)
 
-1. Abre el juego en **un solo equipo y un solo navegador** (Chrome o Edge): `index.html` con Live Server, o la dirección de GitHub Pages.
-   Los puntajes se guardan en ese navegador; por eso todos los participantes deben jugar en el mismo equipo para aparecer en la misma tabla.
-2. Cada alumno escribe su nombre y pulsa **¡ENTRAR A CIUDAD NEXO!**. Juega los 4 mundos seguidos y al final ve su puntaje.
-3. Para ver la clasificación: botón **Tabla de posiciones** (en el inicio y en la pantalla final).
-4. Para pasar al siguiente grupo: en la tabla de posiciones, **Borrar todos los registros** → escribe la clave del organizador.
-   (La clave está en `core/config.js`, constante `PIN_ORGANIZADOR`. Cámbiala antes del evento.)
-5. Antes de borrar, usa **Descargar CSV** si quieres guardar los resultados del grupo (para los premios).
+## Antes (una sola vez)
+1. Crea la base de datos gratuita (ver `docs/CONFIGURAR_FIREBASE.md`) y pega su dirección en `core/config.js`, en `URL_FIREBASE`.
+2. Cambia `PIN_ORGANIZADOR` por tu propia clave.
+3. Publica el juego (GitHub Pages) y comparte el enlace.
+
+## Durante el evento
+1. Cada participante abre el enlace en su laptop, escribe su nombre y juega los 4 mundos seguidos.
+2. Tú abres `.../ranking.html` en tu laptop: la tabla se actualiza sola cada 5 segundos con todos los que están jugando o terminaron.
+3. Entre grupos: en la tabla pulsa **Descargar CSV** (para guardar el resultado) y luego **Borrar todos los registros** y escribe tu clave.
+   Se borra para todos; el siguiente grupo empieza con la tabla vacía.
 
 Notas
-- No borres los datos del navegador ni uses ventanas de incógnito entre alumnos: se perdería la tabla.
-- Si un alumno recarga la página en mitad de un mundo, repite ese mundo (los mundos ya terminados se conservan).
-- Máximo posible: 6 600 puntos (1 650 por mundo).
+- Si un alumno recarga la página en mitad de un mundo, repite ese mundo (los terminados se conservan).
+- Si no hay internet, el juego sigue funcionando y guarda en esa laptop; al volver la conexión se sube solo.
+- Si `URL_FIREBASE` está vacío, el juego funciona sin internet pero cada laptop tiene su propia tabla.
+- Máximo posible: 6 600 puntos.
