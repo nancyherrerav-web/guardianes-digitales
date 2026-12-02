@@ -4,14 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Prueba Mundo 3 — Network Defense</title>
+  <link rel="stylesheet" href="../../styles/base.css" />
   <link rel="stylesheet" href="./mundo3.css" />
 </head>
 <body>
-  <main id="contenedor-mundo"></main>
+  <div id="raiz"></div>
   <script type="module">
     import mundo from "./index.js";
-    import { iniciarSimulador } from "../../dev/mock-core.js";
-    iniciarSimulador(mundo, document.getElementById("contenedor-mundo"));
+    import { montarSimulador } from "../../dev/mock-core.js";
+    montarSimulador(mundo, document.getElementById("raiz"));
   </script>
 </body>
 </html>

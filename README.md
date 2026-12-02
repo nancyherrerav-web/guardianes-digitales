@@ -70,3 +70,11 @@ export default {
 | `api.completarMision(n, sinErrores)` | +200 (+100 si `sinErrores`) |
 | `api.completarDesafioFinal(superado)` | +300 si `superado` |
 | `api.terminarMundo()` | cierra el mundo y suma el bono de tiempo |
+
+
+## Cómo se juega (versión completa)
+- `index.html` → lobby: registro del participante.
+- `jugar.html` → los 4 mundos en orden, puntaje final.
+- `ranking.html` → tabla de posiciones (con botón protegido para borrar registros).
+- `dev/index-dev.html` → índice de pruebas de cada mundo (solo para el equipo).
+- Guía del día del evento: `docs/GUIA_EVENTO.md`.

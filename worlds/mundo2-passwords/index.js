@@ -5,6 +5,7 @@
 
 import { cargarRetos, cargarEstilo } from "../../core/utils.js";
 import { crearContexto } from "./ui.js";
+import { montarEscena } from "./decoracion.js"; // solo decoración visual
 import { jugarMision1 } from "./mision1.js";
 import { jugarMision2 } from "./mision2.js";
 import { jugarAsedio } from "./asedio.js";
@@ -19,7 +20,9 @@ export default {
   insignia: "Llave Maestra",
 
   async iniciar(contenedor, api) {
-    ctx = crearContexto(contenedor, api);
+    const { escenario, parar } = montarEscena(contenedor); // fondo y cabecera (decoración)
+    ctx = crearContexto(escenario, api);
+    ctx.limpiezas.push(parar);
     const mio = ctx; // por si reinician el mundo a mitad de partida
     cargarEstilo(new URL("./estilo.css", import.meta.url));
     const datos = await cargarRetos(new URL("./retos.json", import.meta.url));
