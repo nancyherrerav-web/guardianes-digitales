@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prueba · Mundo 1 (Phishing City)</title>
+<style>
+  body{display:flex;flex-direction:column;min-height:100vh;margin:0;background:#050a14;color:#eaf0fb;font:16px/1.4 "Segoe UI",Arial,sans-serif}
+  #hud{display:flex;gap:18px;align-items:center;padding:8px 22px;background:#0a1222;border-bottom:1px solid #34476b}
+  #hud button{padding:6px 12px;font:inherit}
+  #mundo{flex:1;display:flex}
+  .dev{display:none}
+  .dev-on .dev{display:revert}
+  #log{margin:0;padding:8px 22px;color:#94a3b8;font-size:14px;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<!-- Simulador del núcleo: aquí viven el reloj y el puntaje. Cámbialo por dev/mock-core.js cuando esté disponible. -->
+<div id="hud">
+  <strong>Puntos (simulado): <span id="pts">0</span></strong>
+  <span>Tiempo: <span id="t">300</span> s</span>
+  <button id="fin" class="dev" type="button">Simular fin de tiempo</button>
+  <button id="rein" class="dev" type="button">Reiniciar</button>
+</div>
+<div id="mundo"></div>
+<pre id="log" class="dev"></pre>
+<script type="module">
+import mundo from "./index.js";
+// Para ver el registro y los botones del simulador: abre test.html?dev
+if (new URLSearchParams(location.search).has("dev")) document.body.classList.add("dev-on");
+const $ = (id) => document.getElementById(id);
+let pts, reloj, inicio, cerrado;
+const log = (m) => { $("log").textContent += m + "\n"; };
+const sumar = (n) => { pts = Math.max(0, pts + n); $("pts").textContent = pts; };
+const api = {
+  registrarAcierto: (id) => { sumar(100); log(`registrarAcierto(${id})`); },
+  registrarError: (id) => { sumar(-50); log(`registrarError(${id})`); },
+  usarPista: (id) => { sumar(-25); log(`usarPista(${id})`); },
+  completarMision: (n, sinErrores) => { sumar(200 + (sinErrores ? 100 : 0)); log(`completarMision(${n}, ${sinErrores})`); },
+  completarDesafioFinal: (ok) => { if (ok) sumar(300); log(`completarDesafioFinal(${ok})`); },
+  terminarMundo: () => { cerrado = true; clearInterval(reloj); log("terminarMundo()"); },
+};
+function empezar() {
+  clearInterval(reloj);
+  pts = 0; cerrado = false; $("pts").textContent = 0; $("log").textContent = ""; inicio = Date.now();
+  reloj = setInterval(() => {
+    const resta = Math.max(0, mundo.tiempoLimite - Math.floor((Date.now() - inicio) / 1000));
+    $("t").textContent = resta;
+    if (resta === 0) acabarTiempo();
+  }, 250);
+  mundo.detener();
+  mundo.iniciar($("mundo"), api);
+}
+function acabarTiempo() { if (cerrado) return; cerrado = true; clearInterval(reloj); mundo.detener(); log("tiempo agotado: detener()"); }
+$("fin").onclick = acabarTiempo;
+$("rein").onclick = empezar;
+empezar();
+</script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tabla de posiciones · Guardianes Digitales</title>
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/nucleo.css">
+</head>
+<body class="gd-lobby gd-rank">
+  <canvas class="gd-fondo" id="fondo" aria-hidden="true"></canvas>
+  <header class="gd-top">
+    <a class="gd-marca" href="index.html" aria-label="Volver al inicio"><img src="assets/i_escudo.webp" alt="" width="40" height="40"><span>GUARDIANES <b>DIGITALES</b></span></a>
+    <nav class="gd-top__nav">
+      <a class="gd-boton gd-boton--sec" href="index.html">⌂ Inicio</a>
+      <button class="gd-icono-btn" id="sonido" type="button" aria-label="Activar o silenciar sonidos">🔊</button>
+    </nav>
+  </header>
+
+  <main class="gd-rank__main">
+    <div class="gd-rank__cabeza">
+      <img src="assets/i_trofeo.webp" alt="" class="gd-rank__trofeo">
+      <div>
+        <p class="gd-insignia"><span class="gd-punto"></span> EN VIVO · SE ACTUALIZA SOLA</p>
+        <h1 class="gd-titulo gd-titulo--chico" data-texto="TABLA DE POSICIONES">TABLA DE POSICIONES</h1>
+        <p class="gd-lema" id="resumen"></p>
+      </div>
+    </div>
+
+    <section class="gd-podio" id="podio" aria-label="Los tres mejores"></section>
+
+    <section class="gd-card gd-card--cristal">
+      <h2>Clasificación</h2>
+      <div class="gd-tabla-wrap">
+        <table class="gd-ranking" id="tabla">
+          <thead><tr><th>#</th><th>Guardián</th><th>M1</th><th>M2</th><th>M3</th><th>M4</th><th>Total</th><th>Tiempo</th><th>Rango</th></tr></thead>
+          <tbody id="filas"></tbody>
+        </table>
+      </div>
+      <p class="gd-vacio" id="vacio" hidden>Todavía nadie terminó los 4 mundos. ¡Sé el primero!</p>
+    </section>
+
+    <section class="gd-card gd-card--cristal" id="jugando" hidden>
+      <h2>Jugando ahora</h2>
+      <ul class="gd-jugando" id="lista-jugando"></ul>
+    </section>
+
+    <section class="gd-admin" aria-label="Opciones del organizador">
+      <h2>Opciones del organizador</h2>
+      <div class="gd-admin__botones">
+        <button class="gd-boton gd-boton--sec" id="actualizar" type="button">↻ Actualizar</button>
+        <button class="gd-boton gd-boton--sec" id="csv" type="button">⬇ Descargar CSV</button>
+        <button class="gd-boton gd-boton--peligro" id="borrar" type="button">🗑 Borrar todos los registros</button>
+      </div>
+      <p class="gd-nota">Borrar deja la tabla vacía para que juegue otro grupo. Pide la clave del organizador.</p>
+    </section>
+  </main>
+
+  <dialog class="gd-modal" id="modal">
+    <form method="dialog" id="form-borrar">
+      <h2>🗑 Borrar registros</h2>
+      <p id="modal-texto"></p>
+      <label for="pin">Clave del organizador</label>
+      <input id="pin" type="password" autocomplete="off" placeholder="Escribe la clave">
+      <p class="gd-error" id="pin-error" role="alert" hidden>Clave incorrecta.</p>
+      <div class="gd-modal__botones">
+        <button class="gd-boton gd-boton--sec" value="cancelar" type="button" id="cancelar">Cancelar</button>
+        <button class="gd-boton gd-boton--peligro" type="submit">Sí, borrar todo</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="core/ranking.js"></script>
+</body>
+</html>

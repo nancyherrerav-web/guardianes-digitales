@@ -1,0 +1,1961 @@
+{
+  "mundo": 1,
+  "retos": [
+    {
+      "id": "m1-r01",
+      "mision": 1,
+      "tipo": "clasificar",
+      "enunciado": "Abre el mensaje y haz clic en las partes que te den pistas. ¿Es legítimo o falso?",
+      "mensaje": {
+        "canal": "correo",
+        "de": {
+          "nombre": "Banco Andino Demo",
+          "dir": "soporte@bancoandino-seguro.example",
+          "p": "remitente"
+        },
+        "cuerpo": [
+          [
+            {
+              "t": "Estimado cliente:",
+              "p": "saludo"
+            }
+          ],
+          [
+            {
+              "t": "Tu cuenta será bloqueada en 2 horas.",
+              "p": "urgencia"
+            },
+            " ",
+            {
+              "t": "Confirma tus datos aquí.",
+              "p": "datos"
+            }
+          ],
+          [
+            {
+              "t": "Gracias por confiar en nosotros.",
+              "p": "texto"
+            }
+          ]
+        ],
+        "asunto": "Acción requerida en tu cuenta",
+        "enlace": {
+          "texto": "bancoandino-seguro.example/verificar",
+          "p": "enlace"
+        }
+      },
+      "opciones": [
+        "Legítimo",
+        "Falso"
+      ],
+      "respuestaCorrecta": "Falso",
+      "pistasValidas": [
+        "remitente",
+        "saludo",
+        "urgencia",
+        "datos",
+        "enlace"
+      ],
+      "pista": "Fíjate en el dominio completo y en qué te piden.",
+      "explicacion": "Un banco no pide datos por correo y el dominio imita al oficial. La urgencia busca que no pienses."
+    },
+    {
+      "id": "m1-r02",
+      "mision": 1,
+      "tipo": "clasificar",
+      "enunciado": "Abre el mensaje y haz clic en las partes que te den pistas. ¿Es legítimo o falso?",
+      "contexto": "Ayer anunciaron en la formación que enviarían las bases por correo.",
+      "mensaje": {
+        "canal": "correo",
+        "de": {
+          "nombre": "Secretaría Colegio Demo",
+          "dir": "secretaria@colegiodemo.example",
+          "p": "remitente"
+        },
+        "cuerpo": [
+          [
+            {
+              "t": "Hola, Sofía:",
+              "p": "saludo"
+            }
+          ],
+          [
+            {
+              "t": "Adjuntamos las bases de la beca de excelencia que anunciamos ayer en la formación.",
+              "p": "texto"
+            }
+          ],
+          [
+            {
+              "t": "Si quieres postular, entrega tus documentos en secretaría hasta el viernes 12. No te pediremos datos por correo.",
+              "p": "aviso"
+            }
+          ]
+        ],
+        "asunto": "Bases de la beca de excelencia 2027",
+        "adjunto": {
+          "nombre": "bases_beca_2027.pdf",
+          "p": "adjunto"
+        }
+      },
+      "opciones": [
+        "Legítimo",
+        "Falso"
+      ],
+      "respuestaCorrecta": "Legítimo",
+      "pistasValidas": [
+        "remitente",
+        "saludo",
+        "aviso"
+      ],
+      "pista": "¿Quién escribe, a quién saluda y qué te piden hacer?",
+      "explicacion": "Es legítimo: viene del dominio del colegio, te saluda por tu nombre, lo anunciaron en clase y pide entregar los documentos en persona, no por correo. Un adjunto no vuelve falso un mensaje."
+    },
+    {
+      "id": "m1-r03",
+      "mision": 1,
+      "tipo": "clasificar",
+      "enunciado": "Abre el mensaje y haz clic en las partes que te den pistas. ¿Es legítimo o falso?",
+      "contexto": "No recuerdas haber contratado ningún servicio con esta empresa.",
+      "mensaje": {
+        "canal": "correo",
+        "de": {
+          "nombre": "Facturación Electrónica",
+          "dir": "facturas@proveedor-servicios.example",
+          "p": "remitente"
+        },
+        "cuerpo": [
+          [
+            {
+              "t": "Estimado usuario:",
+              "p": "saludo"
+            }
+          ],
+          [
+            {
+              "t": "Adjuntamos la factura de octubre.",
+              "p": "texto"
+            },
+            " ",
+            {
+              "t": "Ábrela en tu navegador para ver el detalle y confirmar la conformidad del servicio.",
+              "p": "texto"
+            }
+          ]
+        ],
+        "asunto": "Factura electrónica de octubre",
+        "adjunto": {
+          "nombre": "factura_octubre.pdf.html",
+          "p": "adjunto"
+        }
+      },
+      "opciones": [
+        "Legítimo",
+        "Falso"
+      ],
+      "respuestaCorrecta": "Falso",
+      "pistasValidas": [
+        "adjunto",
+        "saludo"
+      ],
+      "pista": "Mira bien cómo se llama el archivo adjunto, hasta el final.",
+      "explicacion": "El archivo termina en .pdf.html: no es un PDF, es una página web que puede imitar un inicio de sesión para robar tu clave. Además, el saludo es genérico y no esperabas ninguna factura."
+    },
+    {
+      "id": "m1-r04",
+      "mision": 1,
+      "tipo": "clasificar",
+      "enunciado": "Abre el mensaje y haz clic en las partes que te den pistas. ¿Es legítimo o falso?",
+      "contexto": "No postulaste a ninguna beca.",
+      "mensaje": {
+        "canal": "sms",
+        "de": {
+          "nombre": "Becas Andinas",
+          "detalle": "Número desconocido +51 9•• ••• •••",
+          "p": "remitente"
+        },
+        "cuerpo": [
+          [
+            {
+              "t": "Tu postulación a la Beca Andina 2026 fue preseleccionada.",
+              "p": "texto"
+            }
+          ],
+          [
+            {
+              "t": "Envía tu DNI y una foto de tu documento",
+              "p": "datos"
+            },
+            " ",
+            {
+              "t": "hoy mismo o perderás tu cupo.",
+              "p": "urgencia"
+            }
+          ]
+        ],
+        "enlace": {
+          "texto": "bit.ly/3xBeCa-gratis",
+          "p": "enlace"
+        }
+      },
+      "opciones": [
+        "Legítimo",
+        "Falso"
+      ],
+      "respuestaCorrecta": "Falso",
+      "pistasValidas": [
+        "remitente",
+        "datos",
+        "urgencia",
+        "enlace"
+      ],
+      "pista": "¿Postulaste a alguna beca? ¿Qué te piden y con cuánta prisa?",
+      "explicacion": "No postulaste, escribe un número desconocido, pide tu DNI con prisa y trae un enlace acortado. Las becas reales se tramitan en la institución."
+    },
+    {
+      "id": "m1-r05",
+      "mision": 1,
+      "tipo": "clasificar",
+      "enunciado": "Abre el mensaje y haz clic en las partes que te den pistas. ¿Es legítimo o falso?",
+      "contexto": "Acabas de intentar entrar a tu cuenta de Yapi.",
+      "mensaje": {
+        "canal": "sms",
+        "de": {
+          "nombre": "Yapi",
+          "detalle": "Código corto oficial 36612 (el mismo de tus avisos anteriores)",
+          "p": "remitente"
+        },
+        "cuerpo": [
+          [
+            {
+              "t": "Tu código de verificación es 482913.",
+              "p": "texto"
+            },
+            " ",
+            {
+              "t": "Es válido por 5 minutos.",
+              "p": "urgencia"
+            }
+          ],
+          [
+            {
+              "t": "No lo compartas con nadie. Si no lo solicitaste, ignora este mensaje.",
+              "p": "aviso"
+            }
+          ]
+        ]
+      },
+      "opciones": [
+        "Legítimo",
+        "Falso"
+      ],
+      "respuestaCorrecta": "Legítimo",
+      "pistasValidas": [
+        "remitente",
+        "aviso"
+      ],
+      "pista": "¿Quién lo envía y qué te recomienda hacer con el código?",
+      "explicacion": "Solo entrega un código que tú pediste y te advierte que no lo compartas. El plazo de 5 minutos es normal. El peligro aparece cuando alguien te pide que se lo reenvíes."
+    },
+    {
+      "id": "m1-r06",
+      "mision": 1,
+      "tipo": "clasificar",
+      "enunciado": "Abre el mensaje y haz clic en las partes que te den pistas. ¿Es legítimo o falso?",
+      "mensaje": {
+        "canal": "sms",
+        "de": {
+          "nombre": "Caja Sierra Sur",
+          "detalle": "Número desconocido +51 9•• ••• •••",
+          "p": "remitente"
+        },
+        "cuerpo": [
+          [
+            {
+              "t": "Tu tarjeta fue bloqueada por compras sospechosas.",
+              "p": "urgencia"
+            }
+          ],
+          [
+            {
+              "t": "Llama hoy al 01-555-0199 y ten a mano tu clave de 6 dígitos para desbloquearla.",
+              "p": "datos"
+            }
+          ]
+        ]
+      },
+      "opciones": [
+        "Legítimo",
+        "Falso"
+      ],
+      "respuestaCorrecta": "Falso",
+      "pistasValidas": [
+        "remitente",
+        "urgencia",
+        "datos"
+      ],
+      "pista": "¿Un banco te pediría tu clave por teléfono? ¿Es ese el número de tu tarjeta?",
+      "explicacion": "Un banco nunca te pide la clave por teléfono, y este SMS viene de un número desconocido. Llama solo al número impreso en tu tarjeta."
+    },
+    {
+      "id": "m1-r07",
+      "mision": 1,
+      "tipo": "clasificar",
+      "enunciado": "Abre el mensaje y haz clic en las partes que te den pistas. ¿Es legítimo o falso?",
+      "contexto": "Es un contacto que nunca te había escrito.",
+      "mensaje": {
+        "canal": "chat",
+        "de": {
+          "nombre": "Carlos_M",
+          "detalle": "Cuenta creada hace 2 horas",
+          "p": "remitente"
+        },
+        "cuerpo": [
+          [
+            {
+              "t": "Oye, ¿me puedes ayudar con 20 soles hasta mañana?",
+              "p": "datos"
+            }
+          ],
+          [
+            {
+              "t": "Se me cruzó un pago y es urgente, te lo devuelvo mañana sin falta.",
+              "p": "urgencia"
+            }
+          ]
+        ]
+      },
+      "opciones": [
+        "Legítimo",
+        "Falso"
+      ],
+      "respuestaCorrecta": "Falso",
+      "pistasValidas": [
+        "remitente",
+        "datos",
+        "urgencia"
+      ],
+      "pista": "¿Desde cuándo existe esa cuenta y qué te piden?",
+      "explicacion": "Una cuenta creada hace 2 horas que nunca te había escrito y te pide dinero con urgencia es sospechosa. Antes de ayudar, confirma por otro canal."
+    },
+    {
+      "id": "m1-r08",
+      "mision": 1,
+      "tipo": "clasificar",
+      "enunciado": "Abre el mensaje y haz clic en las partes que te den pistas. ¿Es legítimo o falso?",
+      "mensaje": {
+        "canal": "chat",
+        "de": {
+          "nombre": "Diego",
+          "detalle": "Amigo, mismo número de siempre; hablaron por llamada hace una hora",
+          "p": "remitente"
+        },
+        "cuerpo": [
+          [
+            {
+              "t": "Ya compré las entradas del sábado,",
+              "p": "texto"
+            },
+            " ",
+            {
+              "t": "¿me pasas tu parte (S/ 30) cuando puedas?",
+              "p": "datos"
+            }
+          ],
+          [
+            {
+              "t": "Te dejo el número que usamos siempre.",
+              "p": "texto"
+            }
+          ]
+        ]
+      },
+      "opciones": [
+        "Legítimo",
+        "Falso"
+      ],
+      "respuestaCorrecta": "Legítimo",
+      "pistasValidas": [
+        "remitente"
+      ],
+      "pista": "Pide dinero, pero ¿es un contacto que puedes verificar? ¿Hay prisa?",
+      "explicacion": "Pide dinero, pero el contexto se puede comprobar: el mismo número de siempre, un plan acordado por llamada, un monto razonable y ninguna prisa. Lo sospechoso no es pedir dinero, sino pedirlo con urgencia o desde un canal que no puedes verificar."
+    },
+    {
+      "id": "m1-r09",
+      "mision": 1,
+      "tipo": "clasificar",
+      "enunciado": "Abre el mensaje y haz clic en las partes que te den pistas. ¿Es legítimo o falso?",
+      "mensaje": {
+        "canal": "chat",
+        "de": {
+          "nombre": "Soporte MensaChat",
+          "detalle": "soporte.mensachat@gmail.com",
+          "p": "remitente"
+        },
+        "cuerpo": [
+          [
+            {
+              "t": "Hola, somos el equipo de soporte.",
+              "p": "saludo"
+            }
+          ],
+          [
+            {
+              "t": "Para proteger tu cuenta, respóndeme con el código de 6 dígitos que te llegará por SMS.",
+              "p": "datos"
+            },
+            " ",
+            {
+              "t": "Tienes 10 minutos.",
+              "p": "urgencia"
+            }
+          ]
+        ]
+      },
+      "opciones": [
+        "Legítimo",
+        "Falso"
+      ],
+      "respuestaCorrecta": "Falso",
+      "pistasValidas": [
+        "remitente",
+        "datos",
+        "urgencia"
+      ],
+      "pista": "¿Desde qué dirección escribe una empresa de verdad? ¿Y para qué sirve ese código?",
+      "explicacion": "Una empresa no escribe desde un Gmail ni te pide códigos. Ese código es la llave de tu cuenta: quien lo tiene, entra."
+    },
+    {
+      "id": "m1-r10",
+      "mision": 1,
+      "tipo": "clasificar",
+      "enunciado": "Abre el mensaje y haz clic en las partes que te den pistas. ¿Es legítimo o falso?",
+      "contexto": "Hace unos minutos cambiaste tu contraseña desde el aula virtual.",
+      "mensaje": {
+        "canal": "correo",
+        "de": {
+          "nombre": "Portal del Estudiante",
+          "dir": "no-reply@portal.colegiodemo.example",
+          "p": "remitente"
+        },
+        "cuerpo": [
+          [
+            {
+              "t": "Hola, Sofía:",
+              "p": "saludo"
+            }
+          ],
+          [
+            {
+              "t": "Tu contraseña del portal se cambió hoy a las 10:42.",
+              "p": "texto"
+            }
+          ],
+          [
+            {
+              "t": "Si fuiste tú, no necesitas hacer nada. Si no fuiste tú, avisa en secretaría o con tu profesor.",
+              "p": "aviso"
+            }
+          ]
+        ],
+        "asunto": "Cambiaste tu contraseña"
+      },
+      "opciones": [
+        "Legítimo",
+        "Falso"
+      ],
+      "respuestaCorrecta": "Legítimo",
+      "pistasValidas": [
+        "remitente",
+        "saludo",
+        "aviso"
+      ],
+      "pista": "¿Quién escribe y qué te pide hacer? ¿Fuiste tú quien hizo el cambio?",
+      "explicacion": "Es el aviso de un cambio que tú acabas de hacer. Viene del dominio del colegio, te saluda por tu nombre, no trae enlaces ni pide datos, y te dice qué hacer si no fuiste tú."
+    },
+    {
+      "id": "m1-r11",
+      "mision": 1,
+      "tipo": "clasificar",
+      "enunciado": "Abre el mensaje y haz clic en las partes que te den pistas. ¿Es legítimo o falso?",
+      "contexto": "No participaste en ningún sorteo.",
+      "mensaje": {
+        "canal": "correo",
+        "de": {
+          "nombre": "Yapi Premios",
+          "dir": "premios@yapi-sorteos.example",
+          "p": "remitente"
+        },
+        "cuerpo": [
+          [
+            {
+              "t": "¡Felicidades, usuario!",
+              "p": "saludo"
+            }
+          ],
+          [
+            {
+              "t": "Fuiste elegido entre 10 000 clientes y ganaste S/ 500.",
+              "p": "texto"
+            }
+          ],
+          [
+            {
+              "t": "Responde con el número de tu tarjeta y su clave para depositar tu premio.",
+              "p": "datos"
+            },
+            " ",
+            {
+              "t": "Tienes 24 horas o el premio pasa al siguiente ganador.",
+              "p": "urgencia"
+            }
+          ]
+        ],
+        "asunto": "¡Ganaste S/ 500!"
+      },
+      "opciones": [
+        "Legítimo",
+        "Falso"
+      ],
+      "respuestaCorrecta": "Falso",
+      "pistasValidas": [
+        "remitente",
+        "saludo",
+        "datos",
+        "urgencia"
+      ],
+      "pista": "¿Participaste en algo? ¿Qué te piden a cambio del premio?",
+      "explicacion": "No participaste en ningún sorteo, el dominio imita a Yapi y piden la tarjeta y su clave, algo que nadie legítimo pide. El plazo de 24 horas busca que no verifiques."
+    },
+    {
+      "id": "m1-r12",
+      "mision": 1,
+      "tipo": "clasificar",
+      "enunciado": "Abre el mensaje y haz clic en las partes que te den pistas. ¿Es legítimo o falso?",
+      "mensaje": {
+        "canal": "correo",
+        "de": {
+          "nombre": "Soporte Técnico Colegio",
+          "dir": "soporte-ti@colegiodemo-ayuda.example",
+          "p": "remitente"
+        },
+        "cuerpo": [
+          [
+            {
+              "t": "Estimado usuario:",
+              "p": "saludo"
+            }
+          ],
+          [
+            {
+              "t": "Tu correo institucional alcanzó el límite de espacio y se eliminará hoy.",
+              "p": "urgencia"
+            }
+          ],
+          [
+            {
+              "t": "Para ampliarlo, responde este correo con tu usuario y contraseña.",
+              "p": "datos"
+            }
+          ]
+        ],
+        "asunto": "Tu correo está lleno"
+      },
+      "opciones": [
+        "Legítimo",
+        "Falso"
+      ],
+      "respuestaCorrecta": "Falso",
+      "pistasValidas": [
+        "remitente",
+        "saludo",
+        "urgencia",
+        "datos"
+      ],
+      "pista": "Compara el dominio con el del colegio (colegiodemo.example). ¿Qué te piden?",
+      "explicacion": "El dominio agrega «-ayuda» al del colegio, el saludo es genérico y piden tu contraseña por correo. El soporte técnico real nunca la pide."
+    },
+    {
+      "id": "m1-r13",
+      "mision": 1,
+      "tipo": "clasificar",
+      "enunciado": "Abre el mensaje y haz clic en las partes que te den pistas. ¿Es legítimo o falso?",
+      "contexto": "Sacaste un libro de la biblioteca la semana pasada.",
+      "mensaje": {
+        "canal": "correo",
+        "de": {
+          "nombre": "Biblioteca Colegio Demo",
+          "dir": "biblioteca@colegiodemo.example",
+          "p": "remitente"
+        },
+        "cuerpo": [
+          [
+            {
+              "t": "Hola, Sofía:",
+              "p": "saludo"
+            }
+          ],
+          [
+            {
+              "t": "El libro «Historia del Perú, tomo 2» que llevaste la semana pasada vence el lunes 8.",
+              "p": "urgencia"
+            }
+          ],
+          [
+            {
+              "t": "Puedes renovarlo en el mostrador o desde el aula virtual. No tiene ningún costo.",
+              "p": "aviso"
+            }
+          ]
+        ],
+        "asunto": "Tu préstamo vence el lunes"
+      },
+      "opciones": [
+        "Legítimo",
+        "Falso"
+      ],
+      "respuestaCorrecta": "Legítimo",
+      "pistasValidas": [
+        "remitente",
+        "saludo",
+        "aviso"
+      ],
+      "pista": "Tiene una fecha límite, pero ¿quién escribe y qué te pide?",
+      "explicacion": "Tiene una fecha límite, pero es normal en un préstamo. Viene del dominio del colegio, te saluda por tu nombre y no pide datos ni dinero."
+    },
+    {
+      "id": "m1-r14",
+      "mision": 1,
+      "tipo": "clasificar",
+      "enunciado": "Abre el mensaje y haz clic en las partes que te den pistas. ¿Es legítimo o falso?",
+      "contexto": "Compraste dos entradas en TickeFan hace un momento.",
+      "mensaje": {
+        "canal": "correo",
+        "de": {
+          "nombre": "TickeFan",
+          "dir": "entradas@tickefan.example",
+          "p": "remitente"
+        },
+        "cuerpo": [
+          [
+            {
+              "t": "Hola, Sofía:",
+              "p": "saludo"
+            }
+          ],
+          [
+            {
+              "t": "Tu compra de 2 entradas para el concierto del sábado 14 fue confirmada. Total: S/ 90.",
+              "p": "texto"
+            }
+          ],
+          [
+            {
+              "t": "Presenta el PDF en la puerta. No te pediremos datos adicionales por correo.",
+              "p": "aviso"
+            }
+          ]
+        ],
+        "asunto": "Compra confirmada: 2 entradas",
+        "adjunto": {
+          "nombre": "entradas_concierto.pdf",
+          "p": "adjunto"
+        }
+      },
+      "opciones": [
+        "Legítimo",
+        "Falso"
+      ],
+      "respuestaCorrecta": "Legítimo",
+      "pistasValidas": [
+        "remitente",
+        "saludo",
+        "aviso"
+      ],
+      "pista": "¿Compraste algo? ¿Qué te piden después de la compra?",
+      "explicacion": "Confirma una compra que tú hiciste, viene del dominio de la tienda, te saluda por tu nombre y avisa que no pedirá datos. El PDF es parte normal de una entrada."
+    },
+    {
+      "id": "m1-r15",
+      "mision": 1,
+      "tipo": "clasificar",
+      "enunciado": "Abre el mensaje y haz clic en las partes que te den pistas. ¿Es legítimo o falso?",
+      "contexto": "Hiciste un pedido por internet hace dos días y esperas el paquete.",
+      "mensaje": {
+        "canal": "sms",
+        "de": {
+          "nombre": "Entrega Rápida Demo",
+          "detalle": "Código corto 4455 (el mismo de tus avisos anteriores)",
+          "p": "remitente"
+        },
+        "cuerpo": [
+          [
+            {
+              "t": "Tu pedido llegará hoy entre las 3 y las 5 pm.",
+              "p": "texto"
+            }
+          ],
+          [
+            {
+              "t": "Dale el código 8841 solo al repartidor, cuando llegue a tu puerta.",
+              "p": "aviso"
+            }
+          ]
+        ]
+      },
+      "opciones": [
+        "Legítimo",
+        "Falso"
+      ],
+      "respuestaCorrecta": "Legítimo",
+      "pistasValidas": [
+        "remitente",
+        "aviso"
+      ],
+      "pista": "¿Esperas un paquete? ¿Te pide enlaces o datos?",
+      "explicacion": "Anuncia un paquete que esperas, viene del mismo número de tus avisos anteriores y no trae enlaces. El código es para dárselo al repartidor en persona, no para mandarlo por mensaje."
+    },
+    {
+      "id": "m1-r16",
+      "mision": 1,
+      "tipo": "clasificar",
+      "enunciado": "Abre el mensaje y haz clic en las partes que te den pistas. ¿Es legítimo o falso?",
+      "contexto": "No manejas ni tienes ningún vehículo.",
+      "mensaje": {
+        "canal": "sms",
+        "de": {
+          "nombre": "Municipalidad Demo",
+          "detalle": "Número desconocido +51 9•• ••• •••",
+          "p": "remitente"
+        },
+        "cuerpo": [
+          [
+            {
+              "t": "Tienes una multa de tránsito pendiente de S/ 215.",
+              "p": "texto"
+            }
+          ],
+          [
+            {
+              "t": "Págala hoy con 50 % de descuento.",
+              "p": "datos"
+            },
+            " ",
+            {
+              "t": "Si no pagas hoy, se embargará tu cuenta.",
+              "p": "urgencia"
+            }
+          ]
+        ],
+        "enlace": {
+          "texto": "multas-pago-rapido.example/50",
+          "p": "enlace"
+        }
+      },
+      "opciones": [
+        "Legítimo",
+        "Falso"
+      ],
+      "respuestaCorrecta": "Falso",
+      "pistasValidas": [
+        "remitente",
+        "datos",
+        "urgencia",
+        "enlace"
+      ],
+      "pista": "¿Tienes vehículo? ¿Qué hace la prisa con tu decisión?",
+      "explicacion": "No manejas, el SMS viene de un número desconocido, mete prisa, amenaza y trae un enlace de pago. Las multas reales se consultan en la página oficial escribiéndola tú."
+    },
+    {
+      "id": "m1-r17",
+      "mision": 1,
+      "tipo": "clasificar",
+      "enunciado": "Abre el mensaje y haz clic en las partes que te den pistas. ¿Es legítimo o falso?",
+      "mensaje": {
+        "canal": "sms",
+        "de": {
+          "nombre": "FreeFuego Soporte",
+          "detalle": "Número desconocido +51 9•• ••• •••",
+          "p": "remitente"
+        },
+        "cuerpo": [
+          [
+            {
+              "t": "Tu cuenta recibió reportes por trampas y será suspendida en 24 horas.",
+              "p": "urgencia"
+            }
+          ],
+          [
+            {
+              "t": "Apela ahora con tu usuario y contraseña:",
+              "p": "datos"
+            }
+          ]
+        ],
+        "enlace": {
+          "texto": "freefuego-apelaciones.example/cuenta",
+          "p": "enlace"
+        }
+      },
+      "opciones": [
+        "Legítimo",
+        "Falso"
+      ],
+      "respuestaCorrecta": "Falso",
+      "pistasValidas": [
+        "remitente",
+        "urgencia",
+        "datos",
+        "enlace"
+      ],
+      "pista": "¿Un juego te escribiría por SMS pidiendo tu contraseña?",
+      "explicacion": "Ninguna empresa te pide tu contraseña, y menos con una cuenta regresiva. El mensaje viene de un número desconocido y lleva a un enlace que imita al juego."
+    },
+    {
+      "id": "m1-r18",
+      "mision": 1,
+      "tipo": "clasificar",
+      "enunciado": "Abre el mensaje y haz clic en las partes que te den pistas. ¿Es legítimo o falso?",
+      "contexto": "Tu colegio manda avisos por SMS desde ese código desde inicio de año.",
+      "mensaje": {
+        "canal": "sms",
+        "de": {
+          "nombre": "Colegio Demo",
+          "detalle": "Código corto oficial 36600 (el que usa el colegio para sus avisos)",
+          "p": "remitente"
+        },
+        "cuerpo": [
+          [
+            {
+              "t": "Recordatorio: examen de Matemática mañana a las 8:00 en el aula 3.",
+              "p": "texto"
+            }
+          ],
+          [
+            {
+              "t": "Lleva tu calculadora y tu carné.",
+              "p": "texto"
+            }
+          ]
+        ]
+      },
+      "opciones": [
+        "Legítimo",
+        "Falso"
+      ],
+      "respuestaCorrecta": "Legítimo",
+      "pistasValidas": [
+        "remitente"
+      ],
+      "pista": "¿Reconoces el remitente? ¿Te pide algo que no sea llevar materiales?",
+      "explicacion": "Viene del código corto que el colegio usa siempre, no trae enlaces y solo pide llevar la calculadora y el carné."
+    },
+    {
+      "id": "m1-r19",
+      "mision": 1,
+      "tipo": "clasificar",
+      "enunciado": "Abre el mensaje y haz clic en las partes que te den pistas. ¿Es legítimo o falso?",
+      "contexto": "Valeria te dijo que te iba a yapear 15 soles para el pasaje.",
+      "mensaje": {
+        "canal": "sms",
+        "de": {
+          "nombre": "Yapi Avisos",
+          "detalle": "Código corto oficial 36612 (el mismo de tus avisos anteriores)",
+          "p": "remitente"
+        },
+        "cuerpo": [
+          [
+            {
+              "t": "Recibiste S/ 15 de Valeria.",
+              "p": "texto"
+            }
+          ],
+          [
+            {
+              "t": "Revisa tu saldo en la app de Yapi.",
+              "p": "aviso"
+            }
+          ]
+        ]
+      },
+      "opciones": [
+        "Legítimo",
+        "Falso"
+      ],
+      "respuestaCorrecta": "Legítimo",
+      "pistasValidas": [
+        "remitente",
+        "aviso"
+      ],
+      "pista": "¿Esperabas este dinero? ¿Te manda a un enlace o a la app?",
+      "explicacion": "Confirma un pago que esperabas, viene del código oficial y te manda a revisar en la app, no a un enlace."
+    },
+    {
+      "id": "m1-r20",
+      "mision": 1,
+      "tipo": "clasificar",
+      "enunciado": "Abre el mensaje y haz clic en las partes que te den pistas. ¿Es legítimo o falso?",
+      "contexto": "El profe Ramírez avisó en clase que pediría una cuota para las copias.",
+      "mensaje": {
+        "canal": "chat",
+        "de": {
+          "nombre": "Grupo 4to B",
+          "detalle": "Grupo del salón creado por el profe Ramírez",
+          "p": "remitente"
+        },
+        "cuerpo": [
+          [
+            {
+              "t": "Chicos, el viernes cada uno trae S/ 5 para las copias del taller.",
+              "p": "datos"
+            }
+          ],
+          [
+            {
+              "t": "Se los recojo en clase, no por Yapi ni por mensaje privado.",
+              "p": "aviso"
+            }
+          ]
+        ]
+      },
+      "opciones": [
+        "Legítimo",
+        "Falso"
+      ],
+      "respuestaCorrecta": "Legítimo",
+      "pistasValidas": [
+        "remitente",
+        "aviso"
+      ],
+      "pista": "Pide dinero, pero ¿dónde y cómo lo recoge?",
+      "explicacion": "Pide una cuota pequeña que ya anunció en clase, desde el grupo del salón, y la recoge en persona. Dice expresamente que no se paga por mensaje privado."
+    },
+    {
+      "id": "m1-r21",
+      "mision": 1,
+      "tipo": "clasificar",
+      "enunciado": "Abre el mensaje y haz clic en las partes que te den pistas. ¿Es legítimo o falso?",
+      "mensaje": {
+        "canal": "chat",
+        "de": {
+          "nombre": "Admin_FreeFuego",
+          "detalle": "Cuenta creada hace 1 día · Sin verificar",
+          "p": "remitente"
+        },
+        "cuerpo": [
+          [
+            {
+              "t": "Hola, jugador:",
+              "p": "saludo"
+            }
+          ],
+          [
+            {
+              "t": "Ganaste 1000 diamantes gratis. Pásame tu usuario y contraseña para depositarlos.",
+              "p": "datos"
+            },
+            " ",
+            {
+              "t": "Solo es por hoy.",
+              "p": "urgencia"
+            }
+          ]
+        ]
+      },
+      "opciones": [
+        "Legítimo",
+        "Falso"
+      ],
+      "respuestaCorrecta": "Falso",
+      "pistasValidas": [
+        "remitente",
+        "saludo",
+        "datos",
+        "urgencia"
+      ],
+      "pista": "¿Qué antigüedad tiene la cuenta y qué te pide para darte el premio?",
+      "explicacion": "Una cuenta de hace un día que pide tu contraseña a cambio de un premio es falsa. Los administradores reales nunca la piden."
+    },
+    {
+      "id": "m1-r22",
+      "mision": 1,
+      "tipo": "clasificar",
+      "enunciado": "Abre el mensaje y haz clic en las partes que te den pistas. ¿Es legítimo o falso?",
+      "contexto": "No conoces a ningún profesor Salinas.",
+      "mensaje": {
+        "canal": "chat",
+        "de": {
+          "nombre": "Prof. Salinas",
+          "detalle": "Número desconocido, sin foto de perfil",
+          "p": "remitente"
+        },
+        "cuerpo": [
+          [
+            {
+              "t": "Hola, soy el profesor Salinas, del taller de robótica.",
+              "p": "saludo"
+            }
+          ],
+          [
+            {
+              "t": "Para inscribirte al torneo necesito una foto de tu DNI.",
+              "p": "datos"
+            },
+            " ",
+            {
+              "t": "No se lo cuentes a nadie, es una sorpresa.",
+              "p": "secreto"
+            }
+          ]
+        ]
+      },
+      "opciones": [
+        "Legítimo",
+        "Falso"
+      ],
+      "respuestaCorrecta": "Falso",
+      "pistasValidas": [
+        "remitente",
+        "datos",
+        "secreto"
+      ],
+      "pista": "¿Conoces a este profesor? ¿Por qué te pide guardar el secreto?",
+      "explicacion": "Un número desconocido que pide tu DNI y te pide guardar el secreto es una señal clara. Los adultos de confianza nunca te piden ocultarles algo a tus padres."
+    },
+    {
+      "id": "m1-r23",
+      "mision": 1,
+      "tipo": "clasificar",
+      "enunciado": "Abre el mensaje y haz clic en las partes que te den pistas. ¿Es legítimo o falso?",
+      "mensaje": {
+        "canal": "chat",
+        "de": {
+          "nombre": "Valeria",
+          "detalle": "Amiga, mismo número de siempre",
+          "p": "remitente"
+        },
+        "cuerpo": [
+          [
+            {
+              "t": "¿Ya hiciste la tarea de Comunicación?",
+              "p": "texto"
+            },
+            " ",
+            {
+              "t": "Yo no entiendo la tercera pregunta.",
+              "p": "texto"
+            }
+          ],
+          [
+            {
+              "t": "Si quieres la hacemos juntas por videollamada.",
+              "p": "texto"
+            }
+          ]
+        ]
+      },
+      "opciones": [
+        "Legítimo",
+        "Falso"
+      ],
+      "respuestaCorrecta": "Legítimo",
+      "pistasValidas": [
+        "remitente"
+      ],
+      "pista": "¿Quién escribe y qué te pide?",
+      "explicacion": "Es tu amiga de siempre, desde el mismo número, y solo habla de la tarea: no hay prisa, dinero, enlaces ni datos."
+    },
+    {
+      "id": "m1-r24",
+      "mision": 1,
+      "tipo": "clasificar",
+      "enunciado": "Abre el mensaje y haz clic en las partes que te den pistas. ¿Es legítimo o falso?",
+      "contexto": "Hiciste un pedido en Tienda Demo ayer.",
+      "mensaje": {
+        "canal": "chat",
+        "de": {
+          "nombre": "Tienda Demo",
+          "detalle": "Cuenta verificada, la misma que usaste en tu pedido",
+          "p": "remitente"
+        },
+        "cuerpo": [
+          [
+            {
+              "t": "Hola, Sofía:",
+              "p": "saludo"
+            }
+          ],
+          [
+            {
+              "t": "Tu pedido #4821 salió a reparto y llegará mañana entre las 9 y las 12.",
+              "p": "texto"
+            }
+          ],
+          [
+            {
+              "t": "Si quieres cambiar algo, escríbenos desde la app de la tienda.",
+              "p": "aviso"
+            }
+          ]
+        ]
+      },
+      "opciones": [
+        "Legítimo",
+        "Falso"
+      ],
+      "respuestaCorrecta": "Legítimo",
+      "pistasValidas": [
+        "remitente",
+        "saludo",
+        "aviso"
+      ],
+      "pista": "¿Hiciste un pedido? ¿Qué te pide hacer el mensaje?",
+      "explicacion": "Habla de un pedido que hiciste, desde la cuenta que usaste, te saluda por tu nombre y te manda a la app para cualquier cambio."
+    },
+    {
+      "id": "m1-r25",
+      "mision": 2,
+      "tipo": "enlace",
+      "enunciado": "Revisa el mensaje y comprueba a dónde lleva el enlace. ¿Es legítimo o falso?",
+      "mensaje": {
+        "canal": "correo",
+        "de": "Banco Andino Demo",
+        "dir": "avisos@bancoandinodemo.example",
+        "asunto": "Verifica tu identidad",
+        "cuerpo": [
+          "Detectamos un acceso nuevo a tu cuenta desde otro país.",
+          "Confirma tu identidad hoy para evitar la suspensión temporal."
+        ],
+        "enlace": {
+          "texto": "Confirmar mi identidad",
+          "destino": "https://bancoandinodemo.example.verificar-cuenta.example/ingreso",
+          "estilo": "boton"
+        }
+      },
+      "opciones": [
+        "Legítimo",
+        "Falso"
+      ],
+      "respuestaCorrecta": "Falso",
+      "pistasValidas": [
+        "dominio",
+        "urgencia"
+      ],
+      "pista": "Lee el destino de derecha a izquierda: ¿cuál es el dominio justo antes de la primera barra?",
+      "explicacion": "El dominio real es verificar-cuenta.example; «bancoandinodemo» es solo un subdominio de adorno. Además, la urgencia busca que no revises."
+    },
+    {
+      "id": "m1-r26",
+      "mision": 2,
+      "tipo": "enlace",
+      "enunciado": "Revisa el mensaje y comprueba a dónde lleva el enlace. ¿Es legítimo o falso?",
+      "mensaje": {
+        "canal": "correo",
+        "de": "Equipo de Seguridad MensaChat",
+        "dir": "no-reply@mensachat.example",
+        "asunto": "Actualizamos tu privacidad",
+        "cuerpo": [
+          "Cambiamos los términos del servicio.",
+          "Acéptalos desde el centro de privacidad para seguir usando tu cuenta."
+        ],
+        "enlace": {
+          "texto": "Ir al centro de privacidad",
+          "destino": "https://rnensachat.example/privacidad",
+          "estilo": "boton"
+        }
+      },
+      "opciones": [
+        "Legítimo",
+        "Falso"
+      ],
+      "respuestaCorrecta": "Falso",
+      "pistasValidas": [
+        "dominio"
+      ],
+      "pista": "Mira letra por letra el inicio del dominio. ¿Dice lo mismo que el remitente?",
+      "explicacion": "«rn» (una r y una n juntas) parece una «m». El candado https no prueba nada: los sitios falsos también lo tienen."
+    },
+    {
+      "id": "m1-r27",
+      "mision": 2,
+      "tipo": "enlace",
+      "enunciado": "Revisa el mensaje y comprueba a dónde lleva el enlace. ¿Es legítimo o falso?",
+      "contexto": "Hace un minuto pediste restablecer tu contraseña desde la página del colegio.",
+      "mensaje": {
+        "canal": "sms",
+        "de": "Aula Virtual",
+        "dir": "Código corto 36612",
+        "cuerpo": [
+          "Pediste restablecer tu contraseña.",
+          "Usa este enlace en los próximos 30 minutos. Si no fuiste tú, ignora este mensaje."
+        ],
+        "enlace": {
+          "texto": "Restablecer contraseña",
+          "destino": "https://aulavirtual.colegiodemo.example/restablecer?codigo=7K2P",
+          "estilo": "texto"
+        }
+      },
+      "opciones": [
+        "Legítimo",
+        "Falso"
+      ],
+      "respuestaCorrecta": "Legítimo",
+      "pistasValidas": [
+        "dominio"
+      ],
+      "pista": "¿El dominio es el que usas para entrar al aula? ¿Lo pediste tú?",
+      "explicacion": "El dominio es el oficial, tú lo pediste y el mensaje dice qué hacer si no fuiste tú. Un plazo no vuelve falso un mensaje."
+    },
+    {
+      "id": "m1-r28",
+      "mision": 2,
+      "tipo": "enlace",
+      "enunciado": "Revisa el mensaje y comprueba a dónde lleva el enlace. ¿Es legítimo o falso?",
+      "contexto": "No esperas ningún paquete.",
+      "mensaje": {
+        "canal": "sms",
+        "de": "Entrega Rápida Demo",
+        "dir": "+51 9•• ••• 214",
+        "cuerpo": [
+          "Tu paquete no pudo entregarse.",
+          "Reprograma la entrega aquí. Se cobrará S/ 2.50 por reprogramación."
+        ],
+        "enlace": {
+          "texto": "reprogramar-entrega.example/ya",
+          "destino": "https://cort.example/x7Q2?ir=https://reprogramar-entrega.example/pago",
+          "estilo": "texto"
+        }
+      },
+      "opciones": [
+        "Legítimo",
+        "Falso"
+      ],
+      "respuestaCorrecta": "Falso",
+      "pistasValidas": [
+        "desvio",
+        "datos"
+      ],
+      "pista": "El destino empieza en un acortador y esconde otro sitio después de «ir=».",
+      "explicacion": "Un acortador con «?ir=» te manda a otro sitio sin que sepas cuál. Además, te pide pagar por un envío que no esperabas."
+    },
+    {
+      "id": "m1-r29",
+      "mision": 2,
+      "tipo": "enlace",
+      "enunciado": "Revisa el mensaje y comprueba a dónde lleva el enlace. ¿Es legítimo o falso?",
+      "contexto": "Eres cliente de Yapi y suele enviarte este resumen cada mes.",
+      "mensaje": {
+        "canal": "correo",
+        "de": "Yapi",
+        "dir": "novedades@yapi.example",
+        "asunto": "Tu resumen mensual",
+        "cuerpo": [
+          "Ya está listo tu resumen de movimientos de octubre.",
+          "Puedes verlo en la app o desde este enlace."
+        ],
+        "enlace": {
+          "texto": "Ver mi resumen",
+          "destino": "https://enlaces.yapi.example/c/resumen-mensual?u=8fa31",
+          "estilo": "boton"
+        }
+      },
+      "opciones": [
+        "Legítimo",
+        "Falso"
+      ],
+      "respuestaCorrecta": "Legítimo",
+      "pistasValidas": [
+        "dominio",
+        "remitente"
+      ],
+      "pista": "Lee el destino de derecha a izquierda: ¿con qué dominio termina antes de la primera barra?",
+      "explicacion": "enlaces.yapi.example es un subdominio del dominio oficial yapi.example; los correos masivos lo usan para medir clics. Igual, lo más seguro es entrar desde la app."
+    },
+    {
+      "id": "m1-r30",
+      "mision": 2,
+      "tipo": "enlace",
+      "enunciado": "Revisa el mensaje y comprueba a dónde lleva el enlace. ¿Es legítimo o falso?",
+      "mensaje": {
+        "canal": "correo",
+        "de": "Yapi Cobranzas",
+        "dir": "cobranzas@yapi.example",
+        "asunto": "Pago pendiente",
+        "cuerpo": [
+          "Tienes un pago pendiente de S/ 38.90.",
+          "Regularízalo hoy para evitar la suspensión del servicio."
+        ],
+        "enlace": {
+          "texto": "yapi.example/regularizar",
+          "destino": "https://yapi.example@pagos-seguros.example/regularizar",
+          "estilo": "texto"
+        }
+      },
+      "opciones": [
+        "Legítimo",
+        "Falso"
+      ],
+      "respuestaCorrecta": "Falso",
+      "pistasValidas": [
+        "dominio",
+        "urgencia"
+      ],
+      "pista": "Todo lo que va antes de una @ en una dirección se ignora. ¿Adónde llega de verdad?",
+      "explicacion": "Lo que va antes de la @ es solo adorno: el sitio real es pagos-seguros.example. El remitente se puede falsificar, así que decide el destino."
+    },
+    {
+      "id": "m1-r31",
+      "mision": 2,
+      "tipo": "enlace",
+      "enunciado": "Revisa el mensaje y comprueba a dónde lleva el enlace. ¿Es legítimo o falso?",
+      "contexto": "Tu colegio anunció en clase que enviaría el horario por correo.",
+      "mensaje": {
+        "canal": "correo",
+        "de": "Secretaría Colegio Demo",
+        "dir": "secretaria@colegiodemo.example",
+        "asunto": "Confirma tu horario 2027",
+        "cuerpo": [
+          "Ya está disponible el horario del próximo año.",
+          "Confírmalo antes del viernes 4 desde el portal de matrícula."
+        ],
+        "enlace": {
+          "texto": "Ir al portal de matrícula",
+          "destino": "https://matricula.colegiodemo.example/horario?est=2291&ciclo=2027",
+          "estilo": "boton"
+        }
+      },
+      "opciones": [
+        "Legítimo",
+        "Falso"
+      ],
+      "respuestaCorrecta": "Legítimo",
+      "pistasValidas": [
+        "dominio",
+        "remitente"
+      ],
+      "pista": "No te asustes por lo largo del enlace: mira solo el dominio.",
+      "explicacion": "El dominio termina en colegiodemo.example, igual que el remitente. Los parámetros largos y una fecha límite normal no vuelven falso un mensaje."
+    },
+    {
+      "id": "m1-r32",
+      "mision": 2,
+      "tipo": "enlace",
+      "enunciado": "Revisa el mensaje y comprueba a dónde lleva el enlace. ¿Es legítimo o falso?",
+      "mensaje": {
+        "canal": "chat",
+        "de": "Valeria",
+        "dir": "Contacto guardado, mismo número de siempre",
+        "cuerpo": [
+          "Oye, ayúdame votando por mi sobrino en el concurso de dibujo del colegio.",
+          "Solo entra y pon tu número. ¡Termina hoy!"
+        ],
+        "enlace": {
+          "texto": "concursodibujo.example/votar",
+          "destino": "https://concursodibujo-votos.example/validar",
+          "estilo": "texto"
+        }
+      },
+      "opciones": [
+        "Legítimo",
+        "Falso"
+      ],
+      "respuestaCorrecta": "Falso",
+      "pistasValidas": [
+        "dominio",
+        "datos",
+        "urgencia"
+      ],
+      "pista": "Que lo mande una amiga no prueba nada. ¿Qué dominio es y qué te piden?",
+      "explicacion": "La cuenta de Valeria pudo ser hackeada. Pedirte el número para «votar» sirve para mandarte un código y robarte la cuenta. Confírmalo con ella por llamada."
+    },
+    {
+      "id": "m1-r33",
+      "mision": 2,
+      "tipo": "perfil",
+      "enunciado": "Revisa el perfil con calma. ¿Es legítimo o falso?",
+      "perfil": {
+        "nombre": "Colegio Demo · Soporte",
+        "usuario": "@colegiodemo_soporte",
+        "bio": "Cuenta oficial de ayuda a estudiantes. Escríbenos por privado.",
+        "avatar": {
+          "tipo": "institucion",
+          "fondo": "#1d4ed8"
+        },
+        "creada": "hace 3 días",
+        "seguidores": "12",
+        "amigosEnComun": 0,
+        "publicaciones": [
+          {
+            "texto": "¡Sorteo! Los primeros 50 en escribirnos reciben S/ 100.",
+            "reacciones": 2,
+            "comentarios": 0,
+            "cuando": "hace 1 día"
+          },
+          {
+            "texto": "Para validar tu premio, mándanos tu DNI por mensaje privado.",
+            "reacciones": 1,
+            "comentarios": 0,
+            "cuando": "hace 2 días"
+          }
+        ]
+      },
+      "opciones": [
+        "Legítimo",
+        "Falso"
+      ],
+      "respuestaCorrecta": "Falso",
+      "pistasValidas": [
+        "fecha",
+        "amigos",
+        "datos",
+        "publicaciones"
+      ],
+      "pista": "Mira desde cuándo existe la cuenta y cuántos conocidos tuyos la siguen.",
+      "explicacion": "Una cuenta «oficial» de hace 3 días, sin amigos en común y que pide el DNI por privado es falsa. Los colegios no sortean dinero ni piden documentos así."
+    },
+    {
+      "id": "m1-r34",
+      "mision": 2,
+      "tipo": "perfil",
+      "enunciado": "Revisa el perfil con calma. ¿Es legítimo o falso?",
+      "perfil": {
+        "nombre": "Colegio Demo",
+        "usuario": "@colegiodemo",
+        "bio": "Perfil oficial del Colegio Demo. Nunca pedimos contraseñas por mensaje.",
+        "avatar": {
+          "tipo": "institucion",
+          "fondo": "#0f766e"
+        },
+        "creada": "hace 6 años",
+        "seguidores": "1.2 mil",
+        "amigosEnComun": 38,
+        "publicaciones": [
+          {
+            "texto": "Mañana no hay clases por el feriado. Nos vemos el jueves.",
+            "reacciones": 214,
+            "comentarios": 19,
+            "cuando": "hace 2 días"
+          },
+          {
+            "texto": "Resultados de la feria de ciencias: ¡felicitaciones a 4to B!",
+            "reacciones": 340,
+            "comentarios": 41,
+            "cuando": "hace 1 semana"
+          }
+        ]
+      },
+      "opciones": [
+        "Legítimo",
+        "Falso"
+      ],
+      "respuestaCorrecta": "Legítimo",
+      "pistasValidas": [
+        "fecha",
+        "amigos",
+        "publicaciones",
+        "seguidores"
+      ],
+      "pista": "Compara la antigüedad, los amigos en común y cuánta gente comenta de verdad.",
+      "explicacion": "Tiene años de historia, muchos conocidos en común, publicaciones normales con comentarios reales y no pide datos."
+    },
+    {
+      "id": "m1-r35",
+      "mision": 2,
+      "tipo": "perfil",
+      "enunciado": "Revisa el perfil con calma. ¿Es legítimo o falso?",
+      "perfil": {
+        "nombre": "Camila Ortiz (4to B)",
+        "usuario": "@camila.ortiz",
+        "bio": "Nueva en el colegio. ¡Hola a todos!",
+        "avatar": {
+          "tipo": "persona",
+          "fondo": "#9333ea",
+          "piel": "#f1c27d",
+          "pelo": "#3b2f2f"
+        },
+        "creada": "hace 2 semanas",
+        "seguidores": "26",
+        "amigosEnComun": 24,
+        "publicaciones": [
+          {
+            "texto": "Mi primera semana en el cole. ¡Gracias por recibirme!",
+            "reacciones": 31,
+            "comentarios": 12,
+            "cuando": "hace 10 días"
+          },
+          {
+            "texto": "Foto del grupo de laboratorio (la profe Ramírez nos etiquetó).",
+            "reacciones": 27,
+            "comentarios": 8,
+            "cuando": "hace 4 días"
+          }
+        ]
+      },
+      "opciones": [
+        "Legítimo",
+        "Falso"
+      ],
+      "respuestaCorrecta": "Legítimo",
+      "pistasValidas": [
+        "amigos",
+        "publicaciones"
+      ],
+      "pista": "Una cuenta reciente no siempre es falsa. ¿Quiénes la conocen y cómo interactúan con ella?",
+      "explicacion": "Es nueva porque Camila es nueva en el colegio: tiene 24 amigos en común, comentarios reales de compañeros y una profesora la etiquetó. La fecha sola no decide."
+    },
+    {
+      "id": "m1-r36",
+      "mision": 2,
+      "tipo": "perfil",
+      "enunciado": "Revisa el perfil con calma. ¿Es legítimo o falso?",
+      "perfil": {
+        "nombre": "Sorteo Gamer Oficial",
+        "usuario": "@sorteogamer_oficial",
+        "bio": "Regalamos diamantes y consolas. ¡Sigue y gana!",
+        "avatar": {
+          "tipo": "institucion",
+          "fondo": "#b91c1c"
+        },
+        "creada": "hace 40 días",
+        "seguidores": "25 mil",
+        "amigosEnComun": 0,
+        "publicaciones": [
+          {
+            "texto": "Gana 1000 diamantes: escribe tu usuario y contraseña de FreeFuego por privado.",
+            "reacciones": 3,
+            "comentarios": 0,
+            "cuando": "hace 2 días"
+          },
+          {
+            "texto": "Sorteo de una consola. ¡Solo hoy!",
+            "reacciones": 5,
+            "comentarios": 1,
+            "cuando": "hace 5 días"
+          }
+        ]
+      },
+      "opciones": [
+        "Legítimo",
+        "Falso"
+      ],
+      "respuestaCorrecta": "Falso",
+      "pistasValidas": [
+        "datos",
+        "seguidores",
+        "amigos",
+        "publicaciones"
+      ],
+      "pista": "25 mil seguidores, pero ¿cuánta gente reacciona a sus publicaciones?",
+      "explicacion": "Muchos seguidores y casi ninguna reacción indican seguidores comprados. Pedir tu contraseña por privado es la señal más clara: nadie legítimo la pide."
+    },
+    {
+      "id": "m1-r37",
+      "mision": 2,
+      "tipo": "perfil",
+      "enunciado": "Revisa el perfil con calma. ¿Es legítimo o falso?",
+      "contexto": "Diego es tu amigo y ya está en tu lista de contactos con otra cuenta.",
+      "perfil": {
+        "nombre": "Diego Salas",
+        "usuario": "@diego.salas.oficial",
+        "bio": "",
+        "avatar": {
+          "tipo": "persona",
+          "fondo": "#0ea5e9",
+          "piel": "#d9a066",
+          "pelo": "#111827"
+        },
+        "creada": "hace 1 día",
+        "seguidores": "8",
+        "amigosEnComun": 3,
+        "mensajePrivado": "Hola, soy yo, cambié de cuenta. ¿Me prestas S/ 50 por Yapi? Te los devuelvo mañana, es urgente.",
+        "publicaciones": []
+      },
+      "opciones": [
+        "Legítimo",
+        "Falso"
+      ],
+      "respuestaCorrecta": "Falso",
+      "pistasValidas": [
+        "fecha",
+        "publicaciones",
+        "datos",
+        "mensaje"
+      ],
+      "pista": "¿Cuánto tiempo tiene esta cuenta y qué te están pidiendo?",
+      "explicacion": "Es un clon: cuenta de ayer, sin publicaciones y pidiendo dinero con urgencia. Confirma con tu amigo por otro canal, por ejemplo una llamada, antes de hacer nada."
+    },
+    {
+      "id": "m1-r38",
+      "mision": 2,
+      "tipo": "enlace",
+      "enunciado": "Revisa el mensaje y comprueba a dónde lleva el enlace. ¿Es legítimo o falso?",
+      "mensaje": {
+        "canal": "correo",
+        "de": "Yapi Seguridad",
+        "dir": "seguridad@yapi.example",
+        "asunto": "Actualizamos tu seguridad",
+        "cuerpo": [
+          "Actualizamos nuestro sistema de seguridad.",
+          "Ingresa de nuevo para mantener activa tu cuenta."
+        ],
+        "enlace": {
+          "texto": "yapi.example/ingresar",
+          "destino": "https://actualiza-datos.example/yapi.example/ingresar",
+          "estilo": "texto"
+        }
+      },
+      "opciones": [
+        "Legítimo",
+        "Falso"
+      ],
+      "respuestaCorrecta": "Falso",
+      "pistasValidas": [
+        "dominio"
+      ],
+      "pista": "Busca el dominio: es lo que está antes de la primera barra. ¿Cuál es?",
+      "explicacion": "El dominio real es actualiza-datos.example; «yapi.example» solo aparece más adelante en la ruta, como disfraz."
+    },
+    {
+      "id": "m1-r39",
+      "mision": 2,
+      "tipo": "enlace",
+      "enunciado": "Revisa el mensaje y comprueba a dónde lleva el enlace. ¿Es legítimo o falso?",
+      "mensaje": {
+        "canal": "correo",
+        "de": "TickeFan Soporte",
+        "dir": "soporte@tickefan.example",
+        "asunto": "Evento cancelado: pide tu reembolso",
+        "cuerpo": [
+          "El concierto del sábado fue cancelado.",
+          "Solicita tu reembolso e ingresa los datos de tu tarjeta para recibirlo."
+        ],
+        "enlace": {
+          "texto": "Solicitar reembolso",
+          "destino": "https://t1ckefan.example/reembolso",
+          "estilo": "boton"
+        }
+      },
+      "opciones": [
+        "Legítimo",
+        "Falso"
+      ],
+      "respuestaCorrecta": "Falso",
+      "pistasValidas": [
+        "dominio",
+        "datos"
+      ],
+      "pista": "Lee el destino letra por letra. ¿Es idéntico a «tickefan»?",
+      "explicacion": "Cambia la «i» por un «1»: t1ckefan.example no es tickefan.example. Además, un reembolso real no se hace pidiendo la tarjeta desde un enlace."
+    },
+    {
+      "id": "m1-r40",
+      "mision": 2,
+      "tipo": "enlace",
+      "enunciado": "Revisa el mensaje y comprueba a dónde lleva el enlace. ¿Es legítimo o falso?",
+      "mensaje": {
+        "canal": "correo",
+        "de": "Yapi Seguridad",
+        "dir": "seguridad@yapi.example",
+        "asunto": "Nuevo inicio de sesión",
+        "cuerpo": [
+          "Detectamos un inicio de sesión desde un dispositivo nuevo en Arequipa.",
+          "Si no fuiste tú, revisa los detalles desde el siguiente enlace."
+        ],
+        "enlace": {
+          "texto": "Ver actividad",
+          "destino": "https://xn--ypi-6cd.example/actividad",
+          "estilo": "boton"
+        }
+      },
+      "opciones": [
+        "Legítimo",
+        "Falso"
+      ],
+      "respuestaCorrecta": "Falso",
+      "pistasValidas": [
+        "dominio"
+      ],
+      "pista": "Mira cómo empieza el destino. ¿Es un nombre normal?",
+      "explicacion": "Un destino que empieza con «xn--» usa letras de otro alfabeto: aquí la «а» de yapi es cirílica. Se ve igual, pero es otro sitio. Ante la duda, entra a la app por tu cuenta."
+    },
+    {
+      "id": "m1-r41",
+      "mision": 2,
+      "tipo": "enlace",
+      "enunciado": "Revisa el mensaje y comprueba a dónde lleva el enlace. ¿Es legítimo o falso?",
+      "contexto": "Hace un momento cambiaste tu límite diario de pagos desde la app.",
+      "mensaje": {
+        "canal": "correo",
+        "de": "Yapi",
+        "dir": "novedades@yapi.example",
+        "asunto": "Cambiaste tu límite diario",
+        "cuerpo": [
+          "Tu límite diario de pagos ahora es de S/ 500.",
+          "Puedes verlo en la app o desde este enlace."
+        ],
+        "enlace": {
+          "texto": "Ver el cambio",
+          "destino": "https://yapi.example/cuenta/limites?ref=correo",
+          "estilo": "boton"
+        }
+      },
+      "opciones": [
+        "Legítimo",
+        "Falso"
+      ],
+      "respuestaCorrecta": "Legítimo",
+      "pistasValidas": [
+        "dominio",
+        "remitente"
+      ],
+      "pista": "Lee el dominio: ¿con qué termina antes de la primera barra? ¿Hiciste tú el cambio?",
+      "explicacion": "El dominio es el oficial (yapi.example), el remitente coincide y el aviso confirma un cambio que tú hiciste. «ref=correo» solo mide de dónde vino el clic."
+    },
+    {
+      "id": "m1-r42",
+      "mision": 2,
+      "tipo": "enlace",
+      "enunciado": "Revisa el mensaje y comprueba a dónde lleva el enlace. ¿Es legítimo o falso?",
+      "contexto": "Tu profesora de Ciencias dijo que subiría hoy la tarea al aula virtual.",
+      "mensaje": {
+        "canal": "correo",
+        "de": "Aula Virtual",
+        "dir": "avisos@aulavirtual.colegiodemo.example",
+        "asunto": "Nueva tarea de Ciencias",
+        "cuerpo": [
+          "Se publicó una nueva tarea: «Informe del laboratorio».",
+          "Entrégala hasta el miércoles 10."
+        ],
+        "enlace": {
+          "texto": "Ver la tarea",
+          "destino": "https://login.aulavirtual.colegiodemo.example/tareas/ciencias-4",
+          "estilo": "boton"
+        }
+      },
+      "opciones": [
+        "Legítimo",
+        "Falso"
+      ],
+      "respuestaCorrecta": "Legítimo",
+      "pistasValidas": [
+        "dominio",
+        "remitente"
+      ],
+      "pista": "No te asustes por la palabra «login»: ¿con qué dominio termina el destino?",
+      "explicacion": "El destino termina en colegiodemo.example, igual que el remitente. «login» es solo un nombre de subdominio del aula virtual, y una fecha límite normal no vuelve falso el mensaje."
+    },
+    {
+      "id": "m1-r43",
+      "mision": 2,
+      "tipo": "enlace",
+      "enunciado": "Revisa el mensaje y comprueba a dónde lleva el enlace. ¿Es legítimo o falso?",
+      "contexto": "Participaste en la feria de ciencias de la semana pasada.",
+      "mensaje": {
+        "canal": "correo",
+        "de": "Colegio Demo",
+        "dir": "comunicaciones@colegiodemo.example",
+        "asunto": "Resultados de la feria de ciencias",
+        "cuerpo": [
+          "Ya están los resultados de la feria de ciencias.",
+          "Puedes verlos en la página del colegio."
+        ],
+        "enlace": {
+          "texto": "colegiodemo.example/noticias/feria-2026",
+          "destino": "https://colegiodemo.example/noticias/feria-2026",
+          "estilo": "texto"
+        }
+      },
+      "opciones": [
+        "Legítimo",
+        "Falso"
+      ],
+      "respuestaCorrecta": "Legítimo",
+      "pistasValidas": [
+        "dominio",
+        "remitente"
+      ],
+      "pista": "¿Coincide el destino con lo que dice el enlace?",
+      "explicacion": "El destino es exactamente la página del colegio que anuncia el texto del enlace, y el remitente es del mismo dominio. No pide nada ni mete prisa."
+    },
+    {
+      "id": "m1-r44",
+      "mision": 2,
+      "tipo": "perfil",
+      "enunciado": "Revisa el perfil con calma. ¿Es legítimo o falso?",
+      "perfil": {
+        "nombre": "Prof. Ramírez · Oficial",
+        "usuario": "@profe.ramirez.oficial",
+        "bio": "Asesorías para subir tu nota. Escríbeme al privado.",
+        "avatar": {
+          "tipo": "persona",
+          "fondo": "#b45309",
+          "piel": "#d9a066",
+          "pelo": "#4b5563"
+        },
+        "creada": "hace 5 días",
+        "seguidores": "41",
+        "amigosEnComun": 2,
+        "publicaciones": [
+          {
+            "texto": "¿Quieres aprobar el curso sin dar el examen? Escríbeme al privado.",
+            "reacciones": 4,
+            "comentarios": 0,
+            "cuando": "hace 1 día"
+          },
+          {
+            "texto": "Pago de S/ 20 por Yapi y asegura tu nota.",
+            "reacciones": 2,
+            "comentarios": 0,
+            "cuando": "hace 3 días"
+          }
+        ]
+      },
+      "opciones": [
+        "Legítimo",
+        "Falso"
+      ],
+      "respuestaCorrecta": "Falso",
+      "pistasValidas": [
+        "fecha",
+        "amigos",
+        "datos",
+        "publicaciones"
+      ],
+      "pista": "¿Un profesor de verdad vendería notas? ¿Desde cuándo existe la cuenta?",
+      "explicacion": "Una cuenta nueva, con casi ningún amigo en común, que vende notas por Yapi no es de un profesor real. Es un fraude y además te metería en problemas a ti."
+    },
+    {
+      "id": "m1-r45",
+      "mision": 2,
+      "tipo": "perfil",
+      "enunciado": "Revisa el perfil con calma. ¿Es legítimo o falso?",
+      "perfil": {
+        "nombre": "Club de Robótica · Colegio Demo",
+        "usuario": "@robotica_colegiodemo",
+        "bio": "Taller de robótica del colegio. Reuniones los jueves.",
+        "avatar": {
+          "tipo": "institucion",
+          "fondo": "#7c3aed"
+        },
+        "creada": "hace 2 años",
+        "seguidores": "320",
+        "amigosEnComun": 17,
+        "publicaciones": [
+          {
+            "texto": "Reunión del club el jueves a las 4:00 pm en el laboratorio.",
+            "reacciones": 58,
+            "comentarios": 9,
+            "cuando": "hace 2 días"
+          },
+          {
+            "texto": "Inscripciones abiertas en secretaría. No tiene costo.",
+            "reacciones": 73,
+            "comentarios": 14,
+            "cuando": "hace 1 semana"
+          }
+        ]
+      },
+      "opciones": [
+        "Legítimo",
+        "Falso"
+      ],
+      "respuestaCorrecta": "Legítimo",
+      "pistasValidas": [
+        "fecha",
+        "amigos",
+        "publicaciones"
+      ],
+      "pista": "Mira la antigüedad, los conocidos en común y qué tipo de cosas publican.",
+      "explicacion": "Lleva 2 años, tiene conocidos en común, interacciones reales y publica avisos normales: inscripciones en secretaría, sin costo y sin pedir datos."
+    },
+    {
+      "id": "m1-r46",
+      "mision": 2,
+      "tipo": "perfil",
+      "enunciado": "Revisa el perfil con calma. ¿Es legítimo o falso?",
+      "perfil": {
+        "nombre": "Banco Andino · Ayuda 24h",
+        "usuario": "@bancoandino_ayuda24",
+        "bio": "Atención a reclamos. Respondemos al instante.",
+        "avatar": {
+          "tipo": "institucion",
+          "fondo": "#0369a1"
+        },
+        "creada": "hace 8 días",
+        "seguidores": "90",
+        "amigosEnComun": 0,
+        "mensajePrivado": "Hola, vimos tu reclamo. Para ayudarte, envíanos el número de tu tarjeta y el código que te llegará por SMS.",
+        "publicaciones": [
+          {
+            "texto": "Responde a este post con tu reclamo y te ayudamos.",
+            "reacciones": 6,
+            "comentarios": 31,
+            "cuando": "hace 2 días"
+          }
+        ]
+      },
+      "opciones": [
+        "Legítimo",
+        "Falso"
+      ],
+      "respuestaCorrecta": "Falso",
+      "pistasValidas": [
+        "fecha",
+        "amigos",
+        "datos",
+        "mensaje"
+      ],
+      "pista": "¿Cuánto tiempo tiene la cuenta? ¿Qué te piden por privado?",
+      "explicacion": "Una cuenta de 8 días, sin conocidos en común, que pide el número de tu tarjeta y un código por privado no es el banco. Los bancos no atienden reclamos pidiendo códigos."
+    },
+    {
+      "id": "m1-r47",
+      "mision": 2,
+      "tipo": "perfil",
+      "enunciado": "Revisa el perfil con calma. ¿Es legítimo o falso?",
+      "perfil": {
+        "nombre": "Valeria Quispe",
+        "usuario": "@valeria.quispe",
+        "bio": "4to B · me gusta dibujar",
+        "avatar": {
+          "tipo": "persona",
+          "fondo": "#db2777",
+          "piel": "#e0ac69",
+          "pelo": "#1f2937"
+        },
+        "creada": "hace 3 años",
+        "seguidores": "210",
+        "amigosEnComun": 52,
+        "mensajePrivado": "¿Ya hiciste la tarea? Te paso mis apuntes de Comunicación.",
+        "publicaciones": [
+          {
+            "texto": "Mi dibujo de la feria de ciencias.",
+            "reacciones": 64,
+            "comentarios": 18,
+            "cuando": "hace 6 días"
+          },
+          {
+            "texto": "¡Feliz cumple a mi mejor amiga!",
+            "reacciones": 88,
+            "comentarios": 26,
+            "cuando": "hace 3 semanas"
+          }
+        ]
+      },
+      "opciones": [
+        "Legítimo",
+        "Falso"
+      ],
+      "respuestaCorrecta": "Legítimo",
+      "pistasValidas": [
+        "fecha",
+        "amigos",
+        "publicaciones",
+        "mensaje"
+      ],
+      "pista": "Compara la antigüedad, los amigos en común y qué te escribe.",
+      "explicacion": "Cuenta de 3 años, 52 amigos en común, interacciones reales y un mensaje normal sobre la tarea: no pide dinero ni datos."
+    }
+  ]
+}

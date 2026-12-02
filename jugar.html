@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jugando · Guardianes Digitales</title>
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/nucleo.css">
+</head>
+<body class="gd-juego">
+  <div id="app"></div>
+  <noscript>Este juego necesita JavaScript.</noscript>
+  <script type="module">
+    import { iniciarJuego } from "./core/game.js";
+    iniciarJuego(document.getElementById("app"));
+  </script>
+</body>
+</html>

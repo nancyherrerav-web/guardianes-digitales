@@ -3,21 +3,88 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Guardianes Digitales · modo desarrollo</title>
+  <title>Guardianes Digitales · Ciudad Nexo</title>
+  <meta name="description" content="Videojuego educativo de ciberseguridad: defiende Ciudad Nexo en 4 mundos.">
   <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/nucleo.css">
 </head>
-<body>
-  <main class="gd-pantalla">
-    <section class="gd-card">
-      <p class="gd-etiqueta">Modo desarrollo</p>
-      <h2>Guardianes Digitales</h2>
-      <p>El juego completo (registro, mapa y ranking) lo construye el Integrador. Mientras tanto, cada mundo se prueba solo con el simulador del núcleo:</p>
-      <a class="gd-btn" href="worlds/mundo1-phishing/test.html">Mundo 1 · Phishing City</a>
-      <a class="gd-btn" href="worlds/mundo2-passwords/test.html">Mundo 2 · Fortaleza de las Contraseñas</a>
-      <a class="gd-btn" href="worlds/mundo3-network/test.html">Mundo 3 · Network Defense</a>
-      <a class="gd-btn" href="worlds/mundo4-ia/test.html">Mundo 4 · Dimensión de la IA</a>
-      <p class="gd-aviso">Abre esta página con Live Server (clic derecho → Open with Live Server). Si la abres con doble clic, no funcionará.</p>
+<body class="gd-lobby">
+  <canvas class="gd-fondo" id="fondo" aria-hidden="true"></canvas>
+  <div class="gd-suelo" aria-hidden="true"></div>
+
+  <header class="gd-top">
+    <a class="gd-marca" href="index.html" aria-label="Guardianes Digitales, inicio">
+      <img src="assets/i_escudo.webp" alt="" width="40" height="40">
+      <span>GUARDIANES <b>DIGITALES</b></span>
+    </a>
+    <nav class="gd-top__nav">
+      <a class="gd-boton gd-boton--sec" href="ranking.html">🏆 Tabla de posiciones</a>
+      <button class="gd-icono-btn" id="sonido" type="button" aria-label="Activar o silenciar sonidos">🔊</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="gd-hero">
+      <div class="gd-hero__texto">
+        <p class="gd-insignia"><span class="gd-punto"></span> ALERTA · CIUDAD NEXO BAJO ATAQUE</p>
+        <h1 class="gd-titulo" data-texto="GUARDIANES DIGITALES">GUARDIANES<br>DIGITALES</h1>
+        <p class="gd-lema">Phishing, contraseñas robadas, redes vulnerables y mentiras creadas con IA. Cuatro mundos, cuatro amenazas… y solo tú puedes detenerlas.</p>
+
+        <form class="gd-registro" id="registro" autocomplete="off" novalidate>
+          <h2>🛡️ Regístrate, guardián</h2>
+          <label for="nombre">Tu nombre <small>(nombre y primera letra del apellido)</small></label>
+          <input id="nombre" name="nombre" type="text" maxlength="30" placeholder="Ej.: Lucía R." required>
+          <label for="salon">Tu salón <small>(opcional)</small></label>
+          <input id="salon" name="salon" type="text" maxlength="20" placeholder="Ej.: 3.° B">
+          <p class="gd-error" id="error" role="alert" hidden></p>
+          <button class="gd-boton gd-boton--grande gd-boton--brillo" type="submit">¡ENTRAR A CIUDAD NEXO! ➜</button>
+          <p class="gd-nota">Tu puntaje queda guardado para la tabla de posiciones. No pedimos datos personales.</p>
+        </form>
+
+        <div class="gd-continuar" id="continuar" hidden>
+          <p>Tienes una partida en curso: <strong id="continuar-nombre"></strong></p>
+          <a class="gd-boton" href="jugar.html">▶ Continuar mi partida</a>
+          <button class="gd-boton gd-boton--sec" id="descartar" type="button">Es otra persona</button>
+        </div>
+      </div>
+
+      <div class="gd-hero__arte" aria-hidden="true">
+        <div class="gd-anillo gd-anillo--1"></div><div class="gd-anillo gd-anillo--2"></div><div class="gd-anillo gd-anillo--3"></div>
+        <img class="gd-escudo" src="assets/escudo_hero.jpg" alt="">
+        <img class="gd-guardian" src="assets/guardian.jpg" alt="">
+        <img class="gd-orbita gd-orbita--a" src="assets/i_hacker.webp" alt="">
+        <img class="gd-orbita gd-orbita--b" src="assets/i_login.webp" alt="">
+        <img class="gd-orbita gd-orbita--c" src="assets/i_firewall.webp" alt="">
+        <img class="gd-orbita gd-orbita--d" src="assets/i_robot.webp" alt="">
+      </div>
+    </section>
+
+    <section class="gd-cifras" aria-label="Estado de la partida">
+      <div><strong id="n-jugadores">0</strong><span>guardianes registrados</span></div>
+      <div><strong id="n-terminaron">0</strong><span>completaron los 4 mundos</span></div>
+      <div><strong id="lider">—</strong><span>va primero ahora</span></div>
+    </section>
+
+    <section class="gd-mundos" aria-labelledby="t-mundos">
+      <h2 id="t-mundos">Los 4 mundos del juego</h2>
+      <div class="gd-mundos__rejilla">
+        <article class="gd-mundo-card" style="--c:#F472B6"><img src="assets/i_hacker.webp" alt=""><p>MUNDO 1</p><h3>Phishing City</h3><span>Detecta correos, enlaces y perfiles falsos.</span></article>
+        <article class="gd-mundo-card" style="--c:#FBBF24"><img src="assets/i_login.webp" alt=""><p>MUNDO 2</p><h3>Fortaleza de las Contraseñas</h3><span>Rompe claves débiles y forja las fuertes.</span></article>
+        <article class="gd-mundo-card" style="--c:#22D3EE"><img src="assets/i_firewall.webp" alt=""><p>MUNDO 3</p><h3>Network Defense</h3><span>Protege la red con firewalls y defensas.</span></article>
+        <article class="gd-mundo-card" style="--c:#A78BFA"><img src="assets/i_robot.webp" alt=""><p>MUNDO 4</p><h3>Dimensión de la IA</h3><span>Separa lo real de lo creado con IA.</span></article>
+      </div>
+    </section>
+
+    <section class="gd-reglas-grid" aria-labelledby="t-reglas">
+      <h2 id="t-reglas">Cómo se gana</h2>
+      <ul>
+        <li><b>⏱ 5 min</b> por mundo</li><li><b>+100</b> por acierto</li><li><b>−50</b> por error</li><li><b>−25</b> por pista</li>
+        <li><b>+200</b> por misión</li><li><b>+300</b> desafío final</li><li><b>+150</b> bono de tiempo</li><li><b>🏆</b> ¡Sé el Cyber Champion!</li>
+      </ul>
     </section>
   </main>
+  <footer class="gd-pie">Guardianes Digitales · Todo el contenido es ficticio y educativo · Usa Live Server o GitHub Pages para jugar</footer>
+
+  <script type="module" src="core/lobby.js"></script>
 </body>
 </html>
